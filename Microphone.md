@@ -1,4 +1,4 @@
-You can use your microphone to use it for your own OBS / xsplit software.
+You can use your microphone to use it for your own OBS / xsplit software, or if you have audio pass through.
 
 | Microphone Settings | Description |
 | ------------------- | ----------- |
