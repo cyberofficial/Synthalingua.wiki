@@ -1,5 +1,7 @@
+## Info
 HLS (HTTP Live Streaming) is a protocol developed by Apple Inc. for streaming media over the internet. It works by breaking the overall stream into a sequence of small HTTP-based file downloads, each download loading one short chunk of an overall potentially unbounded transport stream. These small files are usually in MPEG-2 Transport Stream (.ts) format.
 
+## Breakdown
 Here's a breakdown of how HLS works and what a .ts file is:
 
 * **Segmentation**: The media content, such as a video or audio stream, is divided into small segments. These segments typically last a few seconds each. Segmentation allows for adaptive streaming, where the client can switch between different quality levels or resolutions based on available bandwidth and device capabilities.
@@ -16,3 +18,10 @@ Downloading each chunk of a .ts file in HLS streaming is relatively straightforw
 * **Real-Time Processing**: As each segment of the video is downloaded, it can be processed in near real-time for translation or transcription. This processing can be done concurrently with the downloading of subsequent segments, allowing for almost instantaneous conversion of the content.
 * **Streaming Playback**: Once a segment is downloaded and processed, it can be read back to the user.
 * **Continuous Operation**: The process continues as the client downloads and processes each subsequent segment of the video. This allows for a seamless streaming experience where the content can be translated or transcribed in real-time as it is being viewed by the user.
+
+## HLS Wrapper Settings
+| GUI Element | Description |
+| ----------- | ----------- |
+| Stream URL | This is the url you will put of the live stream link. Example: `https://someurl.come/stream.m3u8` or a live stream url like `https://youtu.be/DyeEL5y4iOI` or `https://www.twitch.tv/laplusdarknesss_hololive` |
+| Stream Chunk Size | How many chunks of the stream to download, depending on the service, chunk size varies. 1 chunk can be 1s, to 10s. You'll need to experiment. |
+| Show original text | Show the spoken text heard. |
