@@ -1,8 +1,3 @@
-# HLS GUI Wrapper Explained
-
-## Audio Source
-### HLS Stream
-
 HLS (HTTP Live Streaming) is a protocol developed by Apple Inc. for streaming media over the internet. It works by breaking the overall stream into a sequence of small HTTP-based file downloads, each download loading one short chunk of an overall potentially unbounded transport stream. These small files are usually in MPEG-2 Transport Stream (.ts) format.
 
 Here's a breakdown of how HLS works and what a .ts file is:
