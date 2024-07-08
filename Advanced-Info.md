@@ -63,7 +63,7 @@ Synthalingua's true power lies in its extensive command-line interface. Here's a
    ```bash
    python transcribe_audio.py --ram 6gb --translate --language ja --energy_threshold 300
    ```
-* **Generate English captions for a French movie and send them to Discord:**
+* **Generate English captions for a French movie:**
    ```bash
    python transcribe_audio.py --ram 12gb --makecaptions --file_input "movie.mkv" --file_output "subtitles" --file_output_name "eng_subs" --language fr
    ```
