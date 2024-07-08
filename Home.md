@@ -1,3 +1,5 @@
+# Wiki is Work in progress! There will be errors and details I missed or did errors with.
+
 ## Synthalingua Wiki
 
 Welcome to the Synthalingua wiki! Here you'll find detailed information on how to use and troubleshoot Synthalingua, a powerful AI-powered real-time audio translation tool.
