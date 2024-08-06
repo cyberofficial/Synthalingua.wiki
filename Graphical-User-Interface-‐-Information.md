@@ -32,4 +32,23 @@ This is what it says it does. You can insert media files, eg: mp3s or mp4s, mov 
 
 Processor Device, "Proc Device" for short, is what the program will use for handling speech input and captions output.
 * Cuda - This means it will use the GPU (Nvidia GPU). I don't have access to AMD Card so I am unable to work on AMD side of things sadly, so I am unable to create accurate working code for AMD with out additional testing or testers. Though from previous experience with reports, some users can use their AMD cards with linux installs just after getting some tinkering done.
-* CPU - This is the universal option. This works on all CPUs so it's not as strong as the CPU option but it does fair well.
+* CPU - This is the universal option. This works on all CPUs so it's not as strong as the CPU option but it does fair well on really strong CPUs. This option is only recommended for those with not compatible systems.
+
+## Web Server
+![Synthalingua_Wrapper_OIKso7oUeV](https://github.com/user-attachments/assets/81301b1f-1782-4216-8a6c-0a5fee2e6936)
+
+The Application requires the web server to be enabled for the Sub Title Window. You may disable it if you are sending to discord webhook or want to use the command prompt. You'll want to pick a port number, default is 2000 since nothing uses it (as what I know.) 
+
+## Browser Source
+
+![image](https://github.com/user-attachments/assets/215c5546-1a6e-456a-bcce-12879236a8f1)
+
+### Use Web Browser
+<img src="https://github.com/user-attachments/assets/74f9d796-5b99-4828-94b3-ce691fe50afc" width=30%>
+
+This allows you customize a simple web browser video container to show you twitch stream or youtube stream (more options later) and overlay captions on them. This allows you to share with friends if you are advanced enough or use locally on your network and watch on your phone.
+Like so: <img src="https://github.com/user-attachments/assets/18a9809e-f9ab-4ae2-8309-60a634e4b375" width=30%>
+
+
+
+
