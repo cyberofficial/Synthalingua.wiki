@@ -170,6 +170,9 @@ The name of caption file.
 Save the entire GUI inputs for next time you run it. Will auto load.
 
 # Generate, Run
-This is the vital last step. After you are done setting the stuff you want. You will click Generate. This will create the script for the application to run. After you click Generate, click run. This will run the command for you. You may save to fine to run later if you wish. Great for creating a simple short cut for reoccurring streams like twitch.
+This is the vital last step. After you are done setting the stuff you want. You will click Generate. This will create the script for the application to run. After you click Generate, click run. This will run the command for you. You can click the unhide check box if you wish to see the command being run, its hidden by default just incase of info you don't want people seeing like discord webhook.
 
-You can click the unhide check box if you wish to see the command being run, its hidden by default just incase of info you dont want people seeing like discord webhook.
+# Save to File
+You may save to a command (batch) file to run later if you wish. Great for creating a simple shortcut for recurring streams like twitch.
+
+
