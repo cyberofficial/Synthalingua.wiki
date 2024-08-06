@@ -49,6 +49,17 @@ The Application requires the web server to be enabled for the Sub Title Window. 
 This allows you customize a simple web browser video container to show you twitch stream or youtube stream (more options later) and overlay captions on them. This allows you to share with friends if you are advanced enough or use locally on your network and watch on your phone.
 Like so: <img src="https://github.com/user-attachments/assets/18a9809e-f9ab-4ae2-8309-60a634e4b375" width=30%>
 
+### Click to Copy: Original Text, Translation, Translation 2
+These allow you to spawn an OBS or xsplit/streaming source to overlay on your stream, nothing really fancy, but the option is there. It's barebones for now, but will improve as time goes on.
 
+### Show sub title window
+This will show the sub title window; you can see the features of that here (placeholder)(there is no page yet 🏗️🚧)
 
+## Features
+![opera_NTph6QT5s9](https://github.com/user-attachments/assets/d48205a6-821f-4601-b2a3-dfef824b029e)
 
+### Repeat Protection
+This will try to reduce the error rate of the Language Model, sometimes random noises like a car, or sneeze, mumble or some noise will make it seem like there are words/voices speaking. The Language Model will try to convert those sound waves to text, so can be random words or letters language so on. Imagine it's like trying to Lip Read someone; you can see movement but you dont understand the full word, just how the lips are moving so you try to figure out the lip movement with know words. So if you say "Like" and "Hike" your lips move the same and to ai, it could try to determine if a passing car sounds like "lets make a cake" or something of that nature. This option will try to reduce that. This also tries to make sure it doesn't go too crazy on spamming words like "Hello. Hello. Hello. Hello. ~~" over and over. It's not full proof; but still helps.
+
+### Use Word Block List, Edit Block List, Load Word List
+This will filter out certain words or phrases from being displayed, such as sentence enhancers such as the y'ol American f-bomb from being shown. Most of the time the language model will filter out bad words, but not reliable. This will search a list of phrases or words from being displayed in the final text. So if you have like "tuna" in the list, and someone says "tunafish" it will remove "tuna" from the text and have "fish". It's a dirty method yes, but helps out on random words that may have certain things in them.
