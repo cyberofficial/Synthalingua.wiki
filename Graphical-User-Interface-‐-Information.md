@@ -63,3 +63,36 @@ This will try to reduce the error rate of the Language Model, sometimes random n
 
 ### Use Word Block List, Edit Block List, Load Word List
 This will filter out certain words or phrases from being displayed, such as sentence enhancers such as the y'ol American f-bomb from being shown. Most of the time the language model will filter out bad words, but not reliable. This will search a list of phrases or words from being displayed in the final text. So if you have like "tuna" in the list, and someone says "tunafish" it will remove "tuna" from the text and have "fish". It's a dirty method yes, but helps out on random words that may have certain things in them.
+
+## Script or Portable Location
+![Synthalingua_Wrapper_nMeFVAPE6n](https://github.com/user-attachments/assets/bd82ec5d-5b4f-44fd-a8a1-db0595208a6e)
+
+This should be filled out automatically if not look for python file or portable exe of where it's location at.
+
+## Ram Size + Force Ram
+Valid Ram Sizes are: 1GB, 2GB, 4GB, 6GB, 12GB
+
+This will tell the Language Model how much RAM or VRAM (if using CUDA/GPU) to use. The higher the RAM option, the more resources required and slower it may be [depending on the GPU of course.]
+
+* Force RAM - Use this option if you want to tell the program to try and fit inside the available VRAM. So if you have a 8GB GPU, You'll choose 6GB and choose Force Ram and it'll make sure to put all 6 gigs of the AI inside the GPU. or if you have as 12GB GPU you can try to force 12GB vram max possible. This may cause instability not recommended but is worth a go if desired.
+
+
+## Cookie File Name
+![image](https://github.com/user-attachments/assets/cf2ebe91-7861-4ea4-8034-d53bf6cd3277)
+
+Some streams may require cookies set or if you are subbed to a twitch channel or youtube premium, this will allow you to avoid ads, you'll need to save cookies as `netscape` format into the cookies folder as a `.txt` file. If a folder doesn't exist, create it. You can save cookies using this https://cookie-editor.com/ or any other cookie editor, but it must be in netscape format.
+What ever you named the text file in the cookies folder, you'll be able to see the file if you click the refresh button next to it. If you are unsure about how to grab a cookie from a browser, make a ticket and I'll help you.
+
+You'll need to remember that stream sites will slip ads into video streams like youtube and twitch, and thus the script will also view those ads to comply with those services. You can use cookies to avoid such things. Remember this program is meant to be legitimate; not a way to bypass protections. 
+
+## Stream Language
+The meat and potatoes of the application. Many languages are supported, though some are better than others in terms of translation. Stream language is the primary language source of the video stream or speaker. So if the person speaks Japanese, set to Japanese.
+
+### English Translated Captions
+Enable the option if you want to translate to English.
+
+### Secondary Translation
+Enable the check box and click the language you wish to cross translate to. This will allow you to translate Japanese to French for example. Please note cross translation is not full proofs, errors may happen. Content can be lost, or missed. This is not meant to be a replacement.
+
+## Discord Web Hook
+You can send your out put to discord in a channel when you use the webhook option. Pretty much allows you to host a caption service for you and friends to watch a stream together.
