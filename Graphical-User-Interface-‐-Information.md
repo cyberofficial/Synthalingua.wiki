@@ -47,7 +47,9 @@ The Application requires the web server to be enabled for the Sub Title Window. 
 <img src="https://github.com/user-attachments/assets/74f9d796-5b99-4828-94b3-ce691fe50afc" width=30%>
 
 This allows you customize a simple web browser video container to show you twitch stream or youtube stream (more options later) and overlay captions on them. This allows you to share with friends if you are advanced enough or use locally on your network and watch on your phone.
-Like so: <img src="https://github.com/user-attachments/assets/18a9809e-f9ab-4ae2-8309-60a634e4b375" width=30%>
+Like so: 
+
+<img src="https://github.com/user-attachments/assets/18a9809e-f9ab-4ae2-8309-60a634e4b375" width=30%>
 
 ### Click to Copy: Original Text, Translation, Translation 2
 These allow you to spawn an OBS or xsplit/streaming source to overlay on your stream, nothing really fancy, but the option is there. It's barebones for now, but will improve as time goes on.
