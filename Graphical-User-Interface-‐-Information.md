@@ -25,3 +25,11 @@ This option is used for microphone inputs or audio input used from like headsets
 ### Generate Captions.
 This is what it says it does. You can insert media files, eg: mp3s or mp4s, mov so on, Most filetypes are supported if it carries sound. This setting will set the gui to use generate captions functionality of the program.
 
+
+## Proc Device
+
+![Synthalingua_Wrapper_XBPSom5JER](https://github.com/user-attachments/assets/4bb608e9-e7e3-47c3-b2f5-c01600bda371)
+
+Processor Device, "Proc Device" for short, is what the program will use for handling speech input and captions output.
+* Cuda - This means it will use the GPU (Nvidia GPU). I don't have access to AMD Card so I am unable to work on AMD side of things sadly, so I am unable to create accurate working code for AMD with out additional testing or testers. Though from previous experience with reports, some users can use their AMD cards with linux installs just after getting some tinkering done.
+* CPU - This is the universal option. This works on all CPUs so it's not as strong as the CPU option but it does fair well.
