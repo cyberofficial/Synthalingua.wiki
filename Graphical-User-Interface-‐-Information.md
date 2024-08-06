@@ -143,3 +143,33 @@ Record Timeout of 5s and Phrase time out 3s
 |          | Hello | Well c | ome t | o my s | stream |    |    | Today I | will e | at fo | od |      |     |     | \<stops recording\> |
 
 
+## Set Microphone
+Click on `Get IDs` to grab a list of microphones IDs. Please allow some time to get the IDs. This is a slow option, but will list all available IDs for you to use. The lower the ID the better/faster the process will be for latency. The Index Number will be the ID
+
+![cmd_V4eF9uVVVh](https://github.com/user-attachments/assets/12b3e93a-3f65-4e0d-98a8-cfa862d6e544)
+
+
+***
+
+# Generate Captions
+##⚠️ Please note: as of right now there are known issues where the file names will not work if not in English, please make sure to use English lettering in the file path/names; will be fixed at a later date. Captions are English only for right now. You can use caption editing software to translate if you wish.
+
+### Input file
+The input file
+
+### Save Location
+Where to save the exported captions at
+
+### Export Name
+The name of caption file.
+
+
+***
+
+# Save Current Configuration
+Save the entire GUI inputs for next time you run it. Will auto load.
+
+# Generate, Run
+This is the vital last step. After you are done setting the stuff you want. You will click Generate. This will create the script for the application to run. After you click Generate, click run. This will run the command for you. You may save to fine to run later if you wish. Great for creating a simple short cut for reoccurring streams like twitch.
+
+You can click the unhide check box if you wish to see the command being run, its hidden by default just incase of info you dont want people seeing like discord webhook.
