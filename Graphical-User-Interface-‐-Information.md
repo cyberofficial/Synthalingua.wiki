@@ -152,7 +152,7 @@ Click on `Get IDs` to grab a list of microphones IDs. Please allow some time to 
 ***
 
 # Generate Captions
-##⚠️ Please note: as of right now there are known issues where the file names will not work if not in English, please make sure to use English lettering in the file path/names; will be fixed at a later date. Captions are English only for right now. You can use caption editing software to translate if you wish.
+## ⚠️ Please note: as of right now there are known issues where the file names will not work if not in English, please make sure to use English lettering in the file path/names; will be fixed at a later date. Captions are English only for right now. You can use caption editing software to translate if you wish.
 
 ### Input file
 The input file
