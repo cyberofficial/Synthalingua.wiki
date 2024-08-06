@@ -1,4 +1,4 @@
-# Page is currently under active work.
+# Page is currently under work.
 
 ## Main User Interface 
 
