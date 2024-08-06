@@ -113,3 +113,33 @@ This will show you what the native language is being spoke and the native stream
 
 ### HLS Stream has Password
 If the stream is behind a paywall, you can use cookies, or if the stream is behind a passwords system via URL you can use this method. Cookies are recommended, HLS password is more of there as last effort.
+
+
+***
+
+# Microphone Settings
+
+### Energy Threshold
+Set the energy threshold. This is the amount of energy required to start recording. The higher the number the more energy is required to start recording.
+
+## Microphone Calibration Time
+Set the microphone calibration time. This is the amount of time to calibrate the microphone. The higher the number the more time it will take to calibrate the microphone but the better of sound activation will be. Meaning it will monitor the microphone and if it peaks past a certain db it will start recording. meaning random key strokes wont easily set it off.
+
+## Record Timeout
+How long the program records from microphone for once it's activated.
+
+## Phrase Timeout
+How long between phrases before it's considered a new sentence. This will extend the recording time but will stop recording after x seconds.
+So if you have Record time out of 5 seconds, you speak, it starts recording your voice, and after 5 seconds if you are still speaking it will still record until your sentence is done. Lets say you have a Phrase time out of 3 seconds, after your are done speaking it will wait 3 seconds, and if nothing happens then the recording will stop and the a.i. will begin it's captioning service or translation.
+
+Record Timeout of 5s and Phrase time out 3s
+|Time scale| 1s    | 2s     | 3s    | 4s     | 5s     | 6s | 7s | 8s | 9s |
+| -------- | --    | --     | --    | --     | --     | -- | -- | -- | -- |
+|          | Hello | Well c | ome t | o my s | stream |    |    |    | \<stops recording\> |
+
+Record Timeout of 5s and Phrase time out 3s
+|Time scale| 1s    | 2s     | 3s    | 4s     | 5s     | 6s | 7s | 8s      | 9s     | 10s   | 11s | 12s | 13s | 14s | 15s |
+| -------- | --    | --     | --    | --     | --     | -- | -- | --      | --     | --    | --  | --- | --- | --- | --- | 
+|          | Hello | Well c | ome t | o my s | stream |    |    | Today I | will e | at fo | od |      |     |     | \<stops recording\> |
+
+
