@@ -96,3 +96,20 @@ Enable the check box and click the language you wish to cross translate to. This
 
 ## Discord Web Hook
 You can send your out put to discord in a channel when you use the webhook option. Pretty much allows you to host a caption service for you and friends to watch a stream together.
+
+
+***
+
+# HLS Settings
+
+### Stream URL
+Input the stream URL here, like https://twitch.tv/<streamername> or https://example.com/stream/source.m3u8 - If the url is compatible with HLS format it will work.
+
+### Stream Chunk Size
+Think as this as how many parts the program will download and combine before doing captions. For example: A general youtube live stream of normal latency will have roughly 3s of audio in a chunk. So a chunk size of 3 will wait for 9s of audio to be downloaded. A chunk size of 1 will wait have 3 seconds of audio. Meaning it will be quicker in captions but less accurate. From testing, Chunk size of 5 is plenty enough for most streams, but you can use your own amount. I like using chunk size of 3 for youtube, gives about 9s audio. Twitch is hit or miss, depends on the streamer so like chunk size of 2 or 3 works.
+
+### Show Original Text
+This will show you what the native language is being spoke and the native stream captions. So if the streamer is speaking Japanese it will show Original Japanese Text like Kanji.
+
+### HLS Stream has Password
+If the stream is behind a paywall, you can use cookies, or if the stream is behind a passwords system via URL you can use this method. Cookies are recommended, HLS password is more of there as last effort.
