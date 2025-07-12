@@ -334,4 +334,4 @@ This will create files like:
 - **Long Files**: Use `--silent_detect` for significant time savings
 
 ---
-[Back to Index](./index.md)
+[Back to Index](./home.md)

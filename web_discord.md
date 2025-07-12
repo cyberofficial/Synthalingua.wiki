@@ -33,4 +33,4 @@ python transcribe_audio.py --discord_webhook "https://discord.com/api/webhooks/1
 Set password protection for the web server (for remote HLS streaming).
 
 ---
-[Back to Index](./index.md)
+[Back to Index](./home.md)

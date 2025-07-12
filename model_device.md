@@ -37,4 +37,4 @@ python transcribe_audio.py --model_dir "C:/models"
 ```
 
 ---
-[Back to Index](./index.md)
+[Back to Index](./home.md)

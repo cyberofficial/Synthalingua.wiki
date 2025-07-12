@@ -71,4 +71,4 @@ Example:
 
 ---
 
-[Back to Index](./index.md)
+[Back to Index](./home.md)

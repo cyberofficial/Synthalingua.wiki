@@ -114,4 +114,4 @@ When you specify `--cookies`, Synthalingua will search for the file in this orde
 - Never share your cookies file with others—it can be used to access your account!
 
 ---
-[Back to Index](./index.md)
+[Back to Index](./home.md)

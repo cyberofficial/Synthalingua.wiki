@@ -36,4 +36,4 @@ Prevents deletion of temporary audio files. Useful for debugging or archiving.
 Retries transcription if it fails, which may increase processing time but improves reliability.
 
 ---
-[Back to Index](./index.md)
+[Back to Index](./home.md)

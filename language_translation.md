@@ -30,4 +30,4 @@ python transcribe_audio.py --transcribe --target_language es
 Helps prevent repeated or similar outputs by conditioning on previous text.
 
 ---
-[Back to Index](./index.md)
+[Back to Index](./home.md)

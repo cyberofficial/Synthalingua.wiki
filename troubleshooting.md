@@ -25,4 +25,4 @@ Common issues and solutions for Synthalingua.
 - **Crashes or unexpected errors:** Check the error message, consult the [GitHub Issues](https://github.com/cyberofficial/Synthalingua/issues), or ask for help
 
 ---
-[Back to Index](./index.md)
+[Back to Index](./home.md)
