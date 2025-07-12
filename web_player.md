@@ -67,8 +67,8 @@ Example:
 ## Troubleshooting
 - If the web player does not load, ensure the server is running and the port is open
 - For custom video sources, check the `videosource` and `id` URL parameters
-- For more help, see [web_discord.md](./web_discord.md) or [troubleshooting.md](./troubleshooting.md)
+- For more help, see [web_discord](./web_discord) or [troubleshooting](./troubleshooting)
 
 ---
 
-[Back to Index](./home.md)
+[Back to Index](./home)

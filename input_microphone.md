@@ -59,4 +59,4 @@ python transcribe_audio.py --microphone_enabled --mic_chunk_size 4 --paddedaudio
 This will process 4 chunks at a time, with 2 chunks overlapping from the previous batch.
 
 ---
-[Back to Index](./home.md)
+[Back to Index](./home)

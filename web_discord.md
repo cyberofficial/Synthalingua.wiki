@@ -3,7 +3,7 @@
 
 These arguments control integration with Discord and the built-in web server.
 
-For full details on the browser-based web player (live stream viewer), see [Web Player (html_data)](./web_player.md).
+For full details on the browser-based web player (live stream viewer), see [Web Player (html_data)](./web_player).
 
 ## Arguments
 | Flag                    | Description                                                      |
@@ -33,4 +33,4 @@ python transcribe_audio.py --discord_webhook "https://discord.com/api/webhooks/1
 Set password protection for the web server (for remote HLS streaming).
 
 ---
-[Back to Index](./home.md)
+[Back to Index](./home)

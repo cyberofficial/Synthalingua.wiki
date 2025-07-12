@@ -44,4 +44,4 @@ python transcribe_audio.py --stream https://www.youtube.com/watch?v=abc123 --sel
 ```
 
 ---
-[Back to Index](./home.md)
+[Back to Index](./home)
