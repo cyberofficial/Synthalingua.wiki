@@ -133,7 +133,7 @@ This will preserve all installed packages, models, and settings. You can use thi
 ### Scenario 1: Fresh Installation with Vocal Isolation
 
 ```
-Version 0.0.41
+Version 0.0.45
 🆕 Fresh installation detected!
 For the best experience, we recommend setting up vocal isolation features.
 Would you like to set up vocal isolation (demucs) along with the basic tools? (yes/no): yes
@@ -166,7 +166,7 @@ Vocal isolation setup completed successfully!
 ### Scenario 2: Updating Existing Installation (Preserving Environment)
 
 ```
-Version 0.0.41
+Version 0.0.45
 Config file already exists. Use --reinstall to set up again, or --using_vocal_isolation to add vocal isolation.
 ```
 

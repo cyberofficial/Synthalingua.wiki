@@ -1,4 +1,3 @@
-
 # Synthalingua Command-Line Examples
 
 A practical, easy-to-read guide for common Synthalingua workflows. Copy, adapt, and experiment!
@@ -35,6 +34,19 @@ python transcribe_audio.py --stream https://www.twitch.tv/somestreamerhere --str
 **With cookies (for private/region-locked streams):**
 ```python
 python transcribe_audio.py --stream https://www.twitch.tv/somestreamerhere --cookies twitch
+```
+
+
+**Stream with cookies from browser (Recommended):**
+```python
+# Extract cookies from Chrome
+python transcribe_audio.py --stream https://www.twitch.tv/somestreamerhere --cookies-from-browser chrome
+
+# Extract cookies from Firefox
+python transcribe_audio.py --stream https://www.youtube.com/watch?v=abc123 --cookies-from-browser firefox
+
+# Extract cookies from Edge
+python transcribe_audio.py --stream https://www.twitch.tv/somestreamerhere --cookies-from-browser edge
 ```
 
 

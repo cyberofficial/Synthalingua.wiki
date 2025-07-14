@@ -43,7 +43,7 @@ python transcribe_audio.py --mic_calibration_time 5
 ```
 
 ### `--record_timeout` & `--phrase_timeout`
-Control how often the mic records and when a new line is started.
+Control how often the mic records and when a new line is started. Note that if `--discord_webhook` is enabled and `--phrase_timeout` is set to a value greater than 1, it will be automatically set to 1 second to avoid multiple webhook messages.
 
 ### `--mic_chunk_size`
 Controls how many audio chunks to collect before processing. Use with `--paddedaudio` for batch processing:
@@ -52,7 +52,7 @@ python transcribe_audio.py --microphone_enabled --mic_chunk_size 3 --paddedaudio
 ```
 
 ### `--paddedaudio`
-Number of chunks to overlap from the previous batch for better transcription context. Works with microphone input when using `--mic_chunk_size` > 1:
+Number of chunks to overlap from the previous batch for better transcription context. Works with microphone input when using `--mic_chunk_size` > 1, and also with streaming (`--stream`) when using `--stream_chunks`:
 ```python
 python transcribe_audio.py --microphone_enabled --mic_chunk_size 4 --paddedaudio 2
 ```
