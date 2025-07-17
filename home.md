@@ -26,4 +26,4 @@ Each section contains:
 
 ---
 
-For a quick overview, see the [README](../README.md). For in-depth help, browse the sections above.
+For a quick overview, see the [README](https://github.com/cyberofficial/Synthalingua/blob/master/README.md). For in-depth help, browse the sections above.
