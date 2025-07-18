@@ -33,6 +33,8 @@ This will save the SRT file as usual and also print its contents to the console 
 ### `--isolate_vocals [jobs]`
 When enabled, the program will attempt to extract vocals from the input audio file before generating subtitles. This can improve subtitle accuracy for music or noisy audio, but may take additional time and requires the `demucs` package. If `demucs` is not installed, a warning will be shown.
 
+> **VRAM Warning:** If you use `--isolate_vocals` with large models or many parallel jobs on a GPU (CUDA), substantial VRAM (GPU memory) is required. For best results, use a GPU with at least 12GB VRAM. Longer files and advanced models may require even more. If VRAM is insufficient, you may encounter crashes or out-of-memory errors. For CPU-only processing, system RAM is the main requirement. Most systems will use shared memory which may slow up stuff.
+
 **Parallel Processing (NEW):**
 - You can now specify an optional value for `--isolate_vocals` to control the number of parallel jobs Demucs uses:
   - `--isolate_vocals all` — Use all available CPU cores for maximum speed
