@@ -11,6 +11,7 @@ These arguments control output formatting, captions, and filtering of unwanted c
 | `--save_transcript`     | Save the transcript to a file.                                    |
 | `--save_folder`         | Folder to save the transcript to (default: `out`). Used with `--save_transcript`. |
 | `--makecaptions`        | Enable captions mode with intelligent model progression and quality detection. Use `--makecaptions compare` to generate captions with all RAM models (11gb-v3, 11gb-v2, 7gb, 6gb, 3gb, 2gb, 1gb). Features automatic confidence scoring, repetition detection, and "try all models" option for optimal quality. Only `compare` is a valid argument. |
+| `--print_srt_to_console`| Display generated SRT subtitle content in the console/terminal after creating subtitle files. |
 | `--word_timestamps`     | Enable word-level timestamps in subtitle output (sub_gen only). May make subtitle generation slower as it requires more processing power. If you notice slowdowns, remove this flag next time. Has no effect in microphone or HLS/stream modes. |
 | `--file_input`          | Path to input file for captioning. |
 | `--file_output`         | Folder to save generated captions (SRT) to. Used with `--makecaptions`. |
@@ -19,6 +20,8 @@ These arguments control output formatting, captions, and filtering of unwanted c
 | `--demucs_model`        | Demucs model to use for vocal isolation (default: htdemucs). Choices: htdemucs, htdemucs_ft, htdemucs_6s, hdemucs_mmi, mdx, mdx_extra, mdx_q, mdx_extra_q, hdemucs, demucs. Only used when `--isolate_vocals` is enabled. |
 | `--silent_detect`       | Skip processing silent audio chunks during caption generation (sub_gen only). Improves processing speed for files with long silent periods. **Note:** Only works with `--makecaptions` - not supported for HLS/streaming or microphone modes. |
 | `--silent_threshold`    | dB threshold for silence detection (default: -35.0). Lower values (e.g., -45.0) detect quieter speech like whispers. Higher values (e.g., -25.0) only detect louder speech. Only used with `--silent_detect`. |
+| `--silent_duration`     | Minimum duration in seconds for audio to be classified as silence (default: 0.5). Higher values treat brief pauses as speech. Lower values detect shorter silent periods. Only used with `--silent_detect`. |
+| `--batchmode`           | Number of speech regions to process simultaneously in parallel for faster transcription (default: 1). Only works with `--makecaptions` mode. |
 | `--silent_duration`     | Minimum duration in seconds for a region to be considered silence (default: 0.5). Higher values (e.g., 2.0) treat brief pauses as speech. Lower values (e.g., 0.1) detect shorter silent periods. Only used with `--silent_detect`. |
 | `--print_srt_to_console` | Print the final generated SRT subtitles to the console after file creation (captions mode only). |
 ### `--print_srt_to_console`
@@ -26,7 +29,7 @@ When enabled, this flag prints the final, fully combined SRT subtitles to the co
 
 **Example:**
 ```bash
-python transcribe_audio.py --makecaptions --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile" --print_srt_to_console
+python synthalingua.py --makecaptions --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile" --print_srt_to_console
 ```
 This will save the SRT file as usual and also print its contents to the console at the end of processing.
 
@@ -46,13 +49,13 @@ When enabled, the program will attempt to extract vocals from the input audio fi
 **Examples:**
 ```bash
 # Use all CPU cores for Demucs (fastest, recommended for powerful systems)
-python transcribe_audio.py --makecaptions --isolate_vocals all --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
+python synthalingua.py --makecaptions --isolate_vocals all --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
 
 # Use 4 parallel jobs for Demucs
-python transcribe_audio.py --makecaptions --isolate_vocals 4 --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
+python synthalingua.py --makecaptions --isolate_vocals 4 --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
 
 # Use default (single job)
-python transcribe_audio.py --makecaptions --isolate_vocals --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
+python synthalingua.py --makecaptions --isolate_vocals --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
 ```
 
 **Model Selection:**
@@ -246,13 +249,13 @@ Prints debug info about blocked or suppressed messages.
 ### `--save_transcript` & `--save_folder`
 Save transcriptions to a file in the specified folder (always use both flags together):
 ```python
-python transcribe_audio.py --save_transcript --save_folder "C:/transcripts"
+python synthalingua.py --save_transcript --save_folder "C:/transcripts"
 ```
 
 ### Captions Example
 Basic caption generation with intelligent model progression:
 ```python
-python transcribe_audio.py --makecaptions --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
+python synthalingua.py --makecaptions --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
 ```
 
 **What happens:** The system will automatically detect low confidence regions and offer to try higher models. You can choose to test models one-by-one or use the "try all models" option for comprehensive comparison.
@@ -260,32 +263,32 @@ python transcribe_audio.py --makecaptions --file_input="C:/path/video.mp4" --fil
 ### Advanced Captions with Vocal Isolation and Silence Detection (RECOMMENDED)
 For maximum efficiency and quality, combine vocal isolation with silence detection:
 ```python
-python transcribe_audio.py --makecaptions --isolate_vocals --silent_detect --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
+python synthalingua.py --makecaptions --isolate_vocals --silent_detect --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
 ```
 
 With specific Demucs model (skip interactive prompt):
 ```python
-python transcribe_audio.py --makecaptions --isolate_vocals --demucs_model htdemucs_ft --silent_detect --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
+python synthalingua.py --makecaptions --isolate_vocals --demucs_model htdemucs_ft --silent_detect --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
 ```
 
 For fastest processing (quantized model):
 ```python
-python transcribe_audio.py --makecaptions --isolate_vocals --demucs_model mdx_q --silent_detect --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
+python synthalingua.py --makecaptions --isolate_vocals --demucs_model mdx_q --silent_detect --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
 ```
 
 For quiet speech or whispered content:
 ```python
-python transcribe_audio.py --makecaptions --isolate_vocals --silent_detect --silent_threshold -45.0 --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
+python synthalingua.py --makecaptions --isolate_vocals --silent_detect --silent_threshold -45.0 --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
 ```
 
 For content with brief speaking pauses (ignore pauses under 2 seconds):
 ```python
-python transcribe_audio.py --makecaptions --isolate_vocals --silent_detect --silent_duration 2.0 --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
+python synthalingua.py --makecaptions --isolate_vocals --silent_detect --silent_duration 2.0 --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
 ```
 
 For precise control over both threshold and duration:
 ```python
-python transcribe_audio.py --makecaptions --isolate_vocals --silent_detect --silent_threshold -40.0 --silent_duration 1.5 --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
+python synthalingua.py --makecaptions --isolate_vocals --silent_detect --silent_threshold -40.0 --silent_duration 1.5 --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
 ```
 
 This combination:
@@ -297,14 +300,14 @@ This combination:
 ### Captions Compare Mode
 Generate captions with all available RAM models for quality comparison (automated batch processing):
 ```python
-python transcribe_audio.py --makecaptions compare --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
+python synthalingua.py --makecaptions compare --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
 ```
 
 **What happens:** Automatically generates captions using every model without user intervention, creating separate files for comparison.
 
 With advanced features for optimal quality and efficiency:
 ```python
-python transcribe_audio.py --makecaptions compare --isolate_vocals --silent_detect --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
+python synthalingua.py --makecaptions compare --isolate_vocals --silent_detect --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
 ```
 This will create files like:
 - `MyCaptionsFile.11gb-v3.srt` (highest quality)

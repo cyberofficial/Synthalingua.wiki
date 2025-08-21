@@ -46,13 +46,13 @@ Synthalingua can directly extract cookies from your browser using yt-dlp's built
 
 ```python
 # Extract cookies from Chrome
-python transcribe_audio.py --stream https://www.twitch.tv/somestreamerhere --cookies-from-browser chrome
+python synthalingua.py --stream https://www.twitch.tv/somestreamerhere --cookies-from-browser chrome
 
 # Extract cookies from Firefox
-python transcribe_audio.py --stream https://www.youtube.com/watch?v=abc123 --cookies-from-browser firefox
+python synthalingua.py --stream https://www.youtube.com/watch?v=abc123 --cookies-from-browser firefox
 
 # Extract cookies from other supported browsers
-python transcribe_audio.py --stream https://www.twitch.tv/somestreamerhere --cookies-from-browser edge
+python synthalingua.py --stream https://www.twitch.tv/somestreamerhere --cookies-from-browser edge
 ```
 
 **Supported browsers:**
@@ -72,27 +72,27 @@ python transcribe_audio.py --stream https://www.twitch.tv/somestreamerhere --coo
 - Place your cookies file in the `cookies/` folder (e.g., `cookies/twitch.txt` or `cookies/youtube.txt`).
 - Use the `--cookies` argument without the `.txt` extension:
   ```python
-  python transcribe_audio.py --stream https://www.twitch.tv/somestreamerhere --cookies twitch
+  python synthalingua.py --stream https://www.twitch.tv/somestreamerhere --cookies twitch
   ```
 - For YouTube:
   ```python
-  python transcribe_audio.py --stream https://www.youtube.com/watch?v=abc123 --cookies youtube
+  python synthalingua.py --stream https://www.youtube.com/watch?v=abc123 --cookies youtube
   ```
 
 ### Method 3: Full Path
 - Specify the complete path to your cookie file:
   ```python
-  python transcribe_audio.py --stream https://www.twitch.tv/somestreamerhere --cookies "C:\path\to\twitch.txt"
+  python synthalingua.py --stream https://www.twitch.tv/somestreamerhere --cookies "C:\path\to\twitch.txt"
   ```
 - For YouTube:
   ```python
-  python transcribe_audio.py --stream https://www.youtube.com/watch?v=abc123 --cookies "C:\Users\username\Downloads\youtube_cookies.txt"
+  python synthalingua.py --stream https://www.youtube.com/watch?v=abc123 --cookies "C:\Users\username\Downloads\youtube_cookies.txt"
   ```
 
 ### Method 4: Current Directory
 - Place the cookie file in the same directory as your script and reference it by name:
   ```python
-  python transcribe_audio.py --stream https://www.twitch.tv/somestreamerhere --cookies twitch.txt
+  python synthalingua.py --stream https://www.twitch.tv/somestreamerhere --cookies twitch.txt
   ```
 
 ### Usage Rules

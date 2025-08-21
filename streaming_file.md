@@ -7,8 +7,7 @@ These arguments control streaming (HLS, YouTube, Twitch) and file input.
 |-------------------------|------------------------------------------------------------------|
 | `--stream`              | Stream audio from an HLS source (e.g., Twitch, YouTube).         |
 | `--stream_language`     | Language of the stream (default: English).                       |
-| `--stream_target_language` | [DEPRECATED - WILL BE REMOVED SOON] Language to translate the stream to. Use --stream_transcribe <language> instead. |
-| `--stream_translate`    | Enable translation for the stream.                               |
+| `--stream_translate`    | Enable automatic translation of stream transcriptions to English. |
 | `--stream_transcribe [language]` | Enable transcription for the stream with optional target language (e.g., --stream_transcribe English). |
 | `--stream_original_text`| Show detected original text from the stream.                     |
 | `--stream_chunks`       | Number of chunks to split the stream into (default: 5).          |
@@ -16,6 +15,7 @@ These arguments control streaming (HLS, YouTube, Twitch) and file input.
 | `--auto_hls`            | Auto-adjust HLS chunk batching for optimal performance.           |
 | `--selectsource`        | Show available audio streams and select one (use without value for interactive mode, or specify format directly). |
 | `--cookies`             | Path to cookies file. Supports absolute paths, current directory files, or names for cookies/ folder. |
+| `--cookies-from-browser`| Automatically extract cookies from installed browser for stream/video access. |
 | `--makecaptions`        | Enable captions mode (requires file input/output/name).           |
 | `--file_input`          | Path to input file for captioning. |
 | `--file_output`         | Folder to save generated captions (SRT) to. Used with `--makecaptions`. |
@@ -25,12 +25,12 @@ These arguments control streaming (HLS, YouTube, Twitch) and file input.
 
 ### Streaming Example
 ```python
-python transcribe_audio.py --ram 11gb-v3 --stream_translate --stream_language Japanese --stream https://www.twitch.tv/somestreamerhere
+python synthalingua.py --ram 11gb-v3 --stream_translate --stream_language Japanese --stream https://www.twitch.tv/somestreamerhere
 ```
 
 ### Captions Example
 ```python
-python transcribe_audio.py --ram 11gb-v3 --makecaptions --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
+python synthalingua.py --ram 11gb-v3 --makecaptions --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile"
 ```
 
 ### `--auto_hls`
@@ -39,9 +39,12 @@ Automatically tunes chunk size for best latency and performance.
 ### `--selectsource`
 Shows available audio streams for a given URL and lets you select one. Examples:
 ```python
-python transcribe_audio.py --stream https://www.youtube.com/watch?v=abc123 --selectsource
-python transcribe_audio.py --stream https://www.youtube.com/watch?v=abc123 --selectsource bestaudio
+python synthalingua.py --stream https://www.youtube.com/watch?v=abc123 --selectsource
+python synthalingua.py --stream https://www.youtube.com/watch?v=abc123 --selectsource bestaudio
 ```
+
+### `--cookies-from-browser`
+Automatically extract cookies from installed browser for stream/video access. Eliminates need for manual cookie file export. Supported browsers: brave, chrome, chromium, edge, firefox, opera, safari, vivaldi, whale. Example: --cookies-from-browser chrome. Requires browser to be closed during extraction.
 
 ---
 [Back to Index](./home)
