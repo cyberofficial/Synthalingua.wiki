@@ -163,7 +163,65 @@ python synthalingua.py --makecaptions --file_input "C:/Videos/myvideo.mp4" --fil
 
 ---
 
-## 4. Saving Transcripts (Text Output)
+## 4. Video Subtitle Processing (Burn/Embed)
+
+
+**Basic burned subtitles (permanent overlay):**
+```python
+python synthalingua.py --makecaptions --subtype burn --file_input "C:/Videos/myvideo.mp4" --file_output "C:/Videos/output" --file_output_name "MyVideo"
+```
+
+
+**Embedded subtitles (toggleable track):**
+```python
+python synthalingua.py --makecaptions --subtype embed --file_input "C:/Videos/myvideo.mp4" --file_output "C:/Videos/output" --file_output_name "MyVideo"
+```
+
+
+**Custom styled burned subtitles:**
+```python
+# Large yellow text with custom font
+python synthalingua.py --makecaptions --subtype burn --substyle "FiraSans-Bold.otf,28,yellow" --file_input "C:/Videos/myvideo.mp4" --file_output "C:/Videos/output" --file_output_name "MyVideo"
+
+# System font with custom size and color  
+python synthalingua.py --makecaptions --subtype burn --substyle "22,cyan" --file_input "C:/Videos/myvideo.mp4" --file_output "C:/Videos/output" --file_output_name "MyVideo"
+
+# Custom font and size (default white color)
+python synthalingua.py --makecaptions --subtype burn --substyle "FiraSans-UltraLightItalic.otf,20" --file_input "C:/Videos/myvideo.mp4" --file_output "C:/Videos/output" --file_output_name "MyVideo"
+
+# Color only (default font and size)
+python synthalingua.py --makecaptions --subtype burn --substyle "red" --file_input "C:/Videos/myvideo.mp4" --file_output "C:/Videos/output" --file_output_name "MyVideo"
+
+# Flexible parameter order
+python synthalingua.py --makecaptions --subtype burn --substyle "26,FiraSans-Bold.otf,magenta" --file_input "C:/Videos/myvideo.mp4" --file_output "C:/Videos/output" --file_output_name "MyVideo"
+```
+
+
+**Complete workflow with vocal isolation and custom styling:**
+```python
+python synthalingua.py --makecaptions --isolate_vocals --silent_detect --subtype burn --substyle "FiraSans-Bold.otf,24,orange" --file_input "C:/Videos/myvideo.mp4" --file_output "C:/Videos/output" --file_output_name "ProfessionalVideo"
+```
+
+
+**Get styling help and see available fonts:**
+```python
+python synthalingua.py --substyle help
+```
+
+**Setting up custom fonts:**
+1. Create a `fonts/` folder in your Synthalingua directory
+2. Download font files (`.ttf`, `.otf`, `.woff`, `.woff2`)
+3. Place font files in the `fonts/` folder
+4. Reference the exact filename in `--substyle`
+
+**Popular free fonts to try:**
+- Google Fonts: fonts.google.com
+- Open Font Library: fontlibrary.org
+- Font Squirrel: fontsquirrel.com
+
+---
+
+## 5. Saving Transcripts (Text Output)
 
 
 **Save transcript to a folder (always use both flags):**
@@ -173,7 +231,7 @@ python synthalingua.py --save_transcript --save_folder "C:/transcripts"
 
 ---
 
-## 5. Advanced & Troubleshooting
+## 6. Advanced & Troubleshooting
 
 
 **Stream with cookies using full path:**

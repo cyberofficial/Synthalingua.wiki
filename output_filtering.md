@@ -16,6 +16,8 @@ These arguments control output formatting, captions, and filtering of unwanted c
 | `--file_input`          | Path to input file for captioning. |
 | `--file_output`         | Folder to save generated captions (SRT) to. Used with `--makecaptions`. |
 | `--file_output_name`    | Output file name for captions (without extension, e.g. `MyCaptionsFile`). The program will add `.srt` automatically. |
+| `--subtype`             | Process video with subtitles after generation. 'burn' overlays subtitles permanently onto the video. 'embed' adds subtitle track to video container. Only works with `--makecaptions` and video files. |
+| `--substyle`            | Customize burned subtitle appearance (only with `--subtype burn`). Format: 'font,size,color' in any order. Font files go in `fonts/` folder. Use `--substyle help` for detailed examples and available options. |
 | `--isolate_vocals [jobs]` | Attempt to isolate vocals from the input audio before generating subtitles (sub_gen only). Requires the demucs package. Optionally accepts a value: `all` (use all CPU cores), a number (set parallel jobs), or nothing (default, single job). |
 | `--demucs_model`        | Demucs model to use for vocal isolation (default: htdemucs). Choices: htdemucs, htdemucs_ft, htdemucs_6s, hdemucs_mmi, mdx, mdx_extra, mdx_q, mdx_extra_q, hdemucs, demucs. Only used when `--isolate_vocals` is enabled. |
 | `--silent_detect`       | Skip processing silent audio chunks during caption generation (sub_gen only). Improves processing speed for files with long silent periods. **Note:** Only works with `--makecaptions` - not supported for HLS/streaming or microphone modes. |
@@ -235,6 +237,103 @@ When enabled, subtitles will include word-level timestamps for more precise alig
 
 **Note:** This flag only affects subtitle generation (sub_gen/captions mode). It has no effect in microphone or HLS/stream modes, and will show a warning if used there.
 
+### `--subtype` - Video Subtitle Processing
+After generating SRT subtitle files with `--makecaptions`, you can automatically process the video file to add subtitles using FFmpeg. This parameter controls how subtitles are integrated with the video.
+
+**Available options:**
+- **`burn`**: Permanently overlay subtitles onto the video (hardcoded subtitles). The text becomes part of the video image and cannot be turned off. Best for sharing or when subtitle support is uncertain.
+- **`embed`**: Add subtitles as a separate track in the video container (soft subtitles). Viewers can toggle subtitles on/off. Requires media player with subtitle support.
+
+**Requirements:**
+- Only works with `--makecaptions` mode
+- Requires video input files (not audio-only)
+- FFmpeg must be installed and available in PATH
+- Input file must be a video format (MP4, AVI, MKV, etc.)
+
+**Examples:**
+```bash
+# Burn subtitles permanently into video
+python synthalingua.py --makecaptions --subtype burn --file_input video.mp4 --file_output output/ --file_output_name result
+
+# Embed subtitles as toggleable track
+python synthalingua.py --makecaptions --subtype embed --file_input video.mp4 --file_output output/ --file_output_name result
+```
+
+**Output files:**
+- Original SRT file: `result.srt`
+- Processed video: `result_subtitled.mp4` (burn) or `result_embedded.mp4` (embed)
+
+### `--substyle` - Custom Subtitle Styling
+Customize the visual appearance of burned subtitles when using `--subtype burn`. This allows you to control font, size, and color to match your preferences or branding.
+
+**Format:** `"font,size,color"` (comma-separated, any order)
+
+**Parameters:**
+- **Font**: Filename of font file in `fonts/` directory (e.g., `FiraSans-Bold.otf`)
+- **Size**: Font size in points (e.g., `24`, typical range: 12-72)
+- **Color**: Color name (e.g., `yellow`, `red`, `cyan`)
+
+**Supported font formats:** `.ttf`, `.otf`, `.woff`, `.woff2`
+
+**Available colors:**
+`white`, `black`, `red`, `green`, `blue`, `yellow`, `cyan`, `magenta`, `orange`
+
+**Flexible usage:**
+- All parameters are optional (defaults will be used)
+- Parameters can be in any order
+- Mix and match as needed
+
+**Font setup:**
+1. Create a `fonts/` folder in your Synthalingua directory
+2. Place your font files (`.ttf`, `.otf`, etc.) in the folder
+3. Reference the exact filename in `--substyle`
+
+**Examples:**
+```bash
+# Custom font, size, and color
+--substyle "FiraSans-Bold.otf,24,yellow"
+
+# Size and color only (system default font)
+--substyle "20,red"
+
+# Font and size (default color)
+--substyle "FiraSans-UltraLightItalic.otf,18"
+
+# Color only (default font and size)
+--substyle "cyan"
+
+# Parameters in different order
+--substyle "24,FiraSans-Bold.otf,green"
+```
+
+**Get help and see available fonts:**
+```bash
+python synthalingua.py --substyle help
+```
+This displays:
+- Complete usage instructions
+- All available fonts in your `fonts/` directory
+- Color options
+- Practical copy-paste examples
+- Technical notes and requirements
+
+**Features:**
+- **Automatic fallback**: If font not found, uses system default with warning
+- **Smart font detection**: Dynamically shows available fonts in help
+- **Black outline**: Automatically added for better text readability
+- **Cross-platform**: Works on Windows, Linux, and macOS
+
+**Technical notes:**
+- Only works with `--subtype burn` (not with `embed`)
+- Font files must be placed in `fonts/` directory relative to script location
+- Uses FFmpeg's subtitle filter with proper font directory handling
+- Fallback behavior ensures video processing continues even with font issues
+
+**Complete styling example:**
+```bash
+python synthalingua.py --makecaptions --subtype burn --substyle "FiraSans-Bold.otf,26,orange" --file_input video.mp4 --file_output output/ --file_output_name styled_video
+```
+
 ## Details & Examples
 
 ### `--ignorelist`
@@ -259,6 +358,46 @@ python synthalingua.py --makecaptions --file_input="C:/path/video.mp4" --file_ou
 ```
 
 **What happens:** The system will automatically detect low confidence regions and offer to try higher models. You can choose to test models one-by-one or use the "try all models" option for comprehensive comparison.
+
+### Video Subtitle Processing Examples
+
+**Basic burned subtitles (permanent overlay):**
+```python
+python synthalingua.py --makecaptions --subtype burn --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyVideo"
+```
+Creates: `MyVideo.srt` + `MyVideo_subtitled.mp4` (with burned subtitles)
+
+**Embedded subtitles (toggleable track):**
+```python
+python synthalingua.py --makecaptions --subtype embed --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyVideo"
+```
+Creates: `MyVideo.srt` + `MyVideo_embedded.mp4` (with subtitle track)
+
+**Custom styled burned subtitles:**
+```python
+# Large yellow text with custom font
+python synthalingua.py --makecaptions --subtype burn --substyle "FiraSans-Bold.otf,28,yellow" --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyVideo"
+
+# System font with custom size and color
+python synthalingua.py --makecaptions --subtype burn --substyle "20,cyan" --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyVideo"
+
+# Red text only (default font and size)
+python synthalingua.py --makecaptions --subtype burn --substyle "red" --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyVideo"
+```
+
+**Complete workflow with vocal isolation and custom styling:**
+```python
+python synthalingua.py --makecaptions --isolate_vocals --silent_detect --subtype burn --substyle "FiraSans-UltraLightItalic.otf,22,orange" --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="ProfessionalVideo"
+```
+This creates the highest quality subtitles with:
+- Vocal isolation (removes background music/noise)
+- Silence detection (faster processing)
+- Custom styled burned subtitles (italic orange font)
+
+**Get styling help and see available fonts:**
+```python
+python synthalingua.py --substyle help
+```
 
 ### Advanced Captions with Vocal Isolation and Silence Detection (RECOMMENDED)
 For maximum efficiency and quality, combine vocal isolation with silence detection:

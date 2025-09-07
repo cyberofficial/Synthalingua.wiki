@@ -12,7 +12,7 @@ Welcome to the Synthalingua documentation! This wiki provides detailed guides an
 - [Input & Microphone](./input_microphone)
 - [Streaming & File Input](./streaming_file)
 - [Language & Translation](./language_translation)
-- [Output, Captions, and Filtering](./output_filtering)
+- [Output, Captions, and Filtering](./output_filtering) - Subtitle generation, video processing, and styling options
 - [Web Player (Live Stream Browser)](./web_player)
 - [Web & Discord Integration](./web_discord)
 - [Troubleshooting & FAQ](./troubleshooting)
