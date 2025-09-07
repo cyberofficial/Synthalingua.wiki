@@ -18,7 +18,7 @@ For full details on the browser-based web player (live stream viewer), see [Web 
 ### `--portnumber`
 Launches a local Flask web server to view real-time subtitles in your browser. The port number must be between 1 and 65535. Example:
 ```python
-python transcribe_audio.py --portnumber 8080
+python synthalingua.py --portnumber 8080
 ```
 ---
 **Note:** All arguments and examples in this document are validated against the actual parser arguments in `modules/parser_args.py` and should match the code exactly.
@@ -26,7 +26,7 @@ python transcribe_audio.py --portnumber 8080
 ### `--discord_webhook`
 Sends results and notifications to a Discord channel. Example:
 ```python
-python transcribe_audio.py --discord_webhook "https://discord.com/api/webhooks/1234567890/1234567890"
+python synthalingua.py --discord_webhook "https://discord.com/api/webhooks/1234567890/1234567890"
 ```
 
 ### `--remote_hls_password_id` & `--remote_hls_password`

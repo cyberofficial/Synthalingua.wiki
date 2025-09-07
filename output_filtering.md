@@ -24,7 +24,6 @@ These arguments control output formatting, captions, and filtering of unwanted c
 | `--silent_threshold`    | dB threshold for silence detection (default: -35.0). Lower values (e.g., -45.0) detect quieter speech like whispers. Higher values (e.g., -25.0) only detect louder speech. Only used with `--silent_detect`. |
 | `--silent_duration`     | Minimum duration in seconds for audio to be classified as silence (default: 0.5). Higher values treat brief pauses as speech. Lower values detect shorter silent periods. Only used with `--silent_detect`. |
 | `--batchmode`           | Number of speech regions to process simultaneously in parallel for faster transcription (default: 1). Only works with `--makecaptions` mode. |
-| `--silent_duration`     | Minimum duration in seconds for a region to be considered silence (default: 0.5). Higher values (e.g., 2.0) treat brief pauses as speech. Lower values (e.g., 0.1) detect shorter silent periods. Only used with `--silent_detect`. |
 | `--print_srt_to_console` | Print the final generated SRT subtitles to the console after file creation (captions mode only). |
 ### `--print_srt_to_console`
 When enabled, this flag prints the final, fully combined SRT subtitles to the console after the SRT file is created (in captions mode). This is useful for quickly viewing the generated subtitles without opening the SRT file manually. It only prints the final combined SRT (not per-segment SRTs) and works with `--makecaptions`.
