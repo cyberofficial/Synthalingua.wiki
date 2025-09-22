@@ -8,8 +8,8 @@ For full details on the browser-based web player (live stream viewer), see [Web 
 ## Arguments
 | Flag                    | Description                                                      |
 |-------------------------|------------------------------------------------------------------|
-| `--portnumber`          | Port number for the local web server.                             |
-| `--discord_webhook`     | Discord webhook URL (string) for notifications and results.                |
+| `--portnumber`          | TCP port number for web interface server (8000-65535). When specified, starts a web-based control panel accessible via browser. |
+| `--discord_webhook`     | Discord webhook URL for sending live transcription results to a Discord channel. Only works with real-time microphone mode. |
 | `--remote_hls_password_id` | Password ID for the webserver.                                 |
 | `--remote_hls_password` | Password for the HLS webserver.                                   |
 

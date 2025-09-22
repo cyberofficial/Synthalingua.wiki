@@ -18,7 +18,7 @@ The Synthalingua Web Player provides a real-time, browser-based interface for vi
 ### 1. Start the Web Server
 Run Synthalingua with the `--portnumber` argument:
 
-    python transcribe_audio.py --stream <stream_url> --stream_language <lang> --stream_translate --portnumber 8080
+    python synthalingua.py --stream <stream_url> --stream_language <lang> --stream_translate --portnumber 8080
 
 Then open your browser and go to `http://localhost:8080` (or your server's IP address).
 

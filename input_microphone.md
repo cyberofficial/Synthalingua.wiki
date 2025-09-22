@@ -34,7 +34,7 @@ python synthalingua.py --set_microphone 4
 ```
 
 ### `--energy_threshold`
-Adjusts how sensitive the microphone is to sound. Higher values = less sensitive.
+Energy level for microphone to detect audio (default: 100). Adjusts how sensitive the microphone is to sound. Higher values = less sensitive to background noise.
 
 ### `--mic_calibration_time`
 How long to calibrate the mic for background noise. Example:
