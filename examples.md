@@ -234,6 +234,12 @@ python synthalingua.py --save_transcript --save_folder "C:/transcripts"
 ## 6. Advanced & Troubleshooting
 
 
+**Check for updates:**
+```python
+python synthalingua.py --checkupdate
+```
+
+
 **Stream with cookies using full path:**
 ```python
 python synthalingua.py --stream https://www.twitch.tv/somestreamerhere --cookies "C:/path/to/my/twitch_cookies.txt"

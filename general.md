@@ -23,6 +23,12 @@ Shows information about Synthalingua, including contributors and version. Exampl
 python synthalingua.py --about
 ```
 
+### `--checkupdate`
+Checks for available updates by comparing the local version with the latest GitHub release. Shows current version, remote version, and whether an update is available, then exits. Example:
+```python
+python synthalingua.py --checkupdate
+```
+
 ### `--updatebranch`
 Controls which branch is checked for updates. Example:
 ```python
