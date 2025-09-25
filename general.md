@@ -5,15 +5,18 @@ These arguments control the overall operation and behavior of Synthalingua.
 ## Arguments
 
 | Flag                | Description                                                                                 |
-|---------------------|-----------------------------------------------------------------------------------------|
-| `--about`           | Show information about the app and contributors.                                          |
+|---------------------|---------------------------------------------------------------------------------------------|
+| `--version`         | Show the current Synthalingua version and exit.                                             |
+| `--about`           | Display information about the app and contributors.                                         |
+| `--checkupdate`     | Compare the local version with the latest GitHub release and exit.                         |
 | `--updatebranch`    | Choose which branch to check for updates (`master`, `dev-testing`, `bleeding-under-work`, `disable`). |
-| `--no_log`          | Only show the last line of the transcription (not a running log).                        |
-| `--keep_temp`       | Keep temporary audio files (may use more disk space over time).                           |
-| `--retry`           | Retries the transcription if it fails (may increase processing time).                    |
-| `--debug`           | Enable detailed debugging output for troubleshooting.                                     |
-| `--timeout`         | Set the timeout duration for the transcription worker process (in seconds).              |
-| `--condition_on_previous_text` | Use previous output as prompt for next window (reduces repetition). |
+| `--no_log`          | Only show the last line of the transcription (not a running log).                          |
+| `--keep_temp`       | Keep temporary audio files (may use more disk space over time).                             |
+| `--retry`           | Retry the transcription if it fails (may increase processing time).                        |
+| `--debug`           | Enable detailed debugging output for troubleshooting.                                       |
+| `--timeout`         | Set the timeout duration for the transcription worker process (in seconds).                |
+| `--condition_on_previous_text` | Use previous output as prompt for next window (reduces repetition).             |
+| `--serverip`        | Bind the web interface to a specific IP address (defaults to `0.0.0.0`).                   |
 
 ## Details & Examples
 
@@ -27,6 +30,12 @@ python synthalingua.py --about
 Checks for available updates by comparing the local version with the latest GitHub release. Shows current version, remote version, and whether an update is available, then exits. Example:
 ```python
 python synthalingua.py --checkupdate
+```
+
+### `--version`
+Displays the current Synthalingua version and exits immediately. Example:
+```python
+python synthalingua.py --version
 ```
 
 ### `--updatebranch`
@@ -52,6 +61,12 @@ Set the timeout duration for the transcription worker process (in seconds). Use 
 
 ### `--condition_on_previous_text`
 Use previous transcription output as context for next audio window to improve consistency and flow. Enabled: better coherence but may get stuck repeating errors. Disabled: each segment processed independently, more resilient to errors but may have inconsistent terminology. Recommended for longer conversations or presentations.
+
+### `--serverip`
+Sets the network interface that the built-in web interface binds to when launched with `--portnumber` or `--https`. Use `0.0.0.0` (default) to listen on every available interface, or `127.0.0.1` to keep the UI accessible only from the local machine. Example:
+```python
+python synthalingua.py --portnumber 8080 --serverip 127.0.0.1
+```
 
 ---
 [Back to Index](./home.md)

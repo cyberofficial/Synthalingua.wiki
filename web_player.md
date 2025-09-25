@@ -16,11 +16,19 @@ The Synthalingua Web Player provides a real-time, browser-based interface for vi
 ## How to Use
 
 ### 1. Start the Web Server
-Run Synthalingua with the `--portnumber` argument:
+Run Synthalingua with the `--portnumber` argument to start the HTTP server. Use `--serverip` to control which interface is exposed (defaults to `0.0.0.0`, meaning every available interface):
 
-    python synthalingua.py --stream <stream_url> --stream_language <lang> --stream_translate --portnumber 8080
+    # Publicly accessible on the local network (default behavior)
+    python synthalingua.py --stream <stream_url> --stream_language <lang> --stream_translate --serverip 0.0.0.0 --portnumber 8080
 
-Then open your browser and go to `http://localhost:8080` (or your server's IP address).
+    # Restrict access to the local machine only
+    python synthalingua.py --stream <stream_url> --stream_language <lang> --stream_translate --serverip 127.0.0.1 --portnumber 8080
+
+Optionally, add `--https <port>` to launch a self-signed TLS endpoint alongside HTTP:
+
+    python synthalingua.py --stream <stream_url> --stream_language <lang> --stream_translate --serverip 0.0.0.0 --portnumber 8080 --https 8443
+
+After starting the server, open your browser and go to `http://<server-ip>:8080` (or `https://<server-ip>:8443` if HTTPS is enabled).
 
 ### 2. Web Player Layout
 - **Video Frame**: Embedded stream or video
@@ -58,9 +66,10 @@ Example:
 ---
 
 ## Advanced: Embedding and Remote Access
-- You can embed the player in OBS or other tools using the local URL
-- For remote access, open the port in your firewall and use your server's IP
-- Password protection is available via `--remote_hls_password_id` and `--remote_hls_password`
+- You can embed the player in OBS or other tools using the local URL.
+- For remote access, bind to `0.0.0.0` (default) or a specific network interface with `--serverip`, then open the chosen port(s) in your firewall/router.
+- Enable HTTPS with `--https` if you need encrypted browser access. (A temporary self-signed certificate is generated automatically.)
+- Password protection is available via `--remote_hls_password_id` and `--remote_hls_password`.
 
 ---
 

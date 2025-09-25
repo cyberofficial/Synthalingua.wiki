@@ -25,9 +25,14 @@ python synthalingua.py --stream https://www.youtube.com/watch?v=abc123 --stream_
 ```
 
 
-**With web server output (view in browser):**
+**With web server output (accessible on your network):**
 ```python
-python synthalingua.py --stream https://www.twitch.tv/somestreamerhere --stream_language Japanese --stream_translate --portnumber 8080
+python synthalingua.py --stream https://www.twitch.tv/somestreamerhere --stream_language Japanese --stream_translate --serverip 0.0.0.0 --portnumber 8080
+```
+
+**Web server restricted to local machine:**
+```python
+python synthalingua.py --stream https://www.twitch.tv/somestreamerhere --stream_language Japanese --stream_translate --serverip 127.0.0.1 --portnumber 8080
 ```
 
 

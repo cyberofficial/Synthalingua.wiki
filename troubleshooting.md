@@ -19,6 +19,7 @@ Common issues and solutions for Synthalingua.
 
 ## Web & Discord
 - **Web server not starting:** Make sure the port is available and not blocked by firewall
+- **Web player unreachable from another device:** Ensure `--serverip` is set to `0.0.0.0` (default) and the port is allowed through your firewall/router
 - **Discord messages not sending:** Check webhook URL and Discord permissions
 
 ## General
