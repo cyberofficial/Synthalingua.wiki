@@ -10,7 +10,7 @@ For full details on the browser-based web player (live stream viewer), see [Web 
 |-------------------------|------------------------------------------------------------------|
 | `--portnumber`          | TCP port for the HTTP web interface server (1-65535). Starts the web UI when provided. |
 | `--https`               | TCP port for the HTTPS web interface server (1-65535). Launches a self-signed TLS endpoint alongside HTTP when set. |
-| `--serverip`            | IP address to bind the web server to. Defaults to `0.0.0.0` (all interfaces). |
+| `--serverip`            | IP address to bind the web server to. Defaults to `127.0.0.1` (local only). |
 | `--discord_webhook`     | Discord webhook URL for sending live transcription results to a Discord channel. Only works with real-time microphone mode. |
 | `--remote_hls_password_id` | Password ID for the webserver.                                 |
 | `--remote_hls_password` | Password for the HLS webserver.                                   |
@@ -30,9 +30,9 @@ python synthalingua.py --portnumber 8080 --https 8443
 ```
 
 ### `--serverip`
-Sets the network interface or IP address that both HTTP and HTTPS servers bind to. Use the default `0.0.0.0` to accept connections from other devices on your network, or `127.0.0.1` to restrict access to the local machine only. Example:
+Sets the network interface or IP address that both HTTP and HTTPS servers bind to. Use the default `127.0.0.1` to restrict access to the local machine only, or `0.0.0.0` to accept connections from other devices on your network. Example:
 ```python
-python synthalingua.py --portnumber 8080 --serverip 127.0.0.1
+python synthalingua.py --portnumber 8080 --serverip 0.0.0.0
 ```
 If both `--portnumber` and `--https` are provided, they share the same `--serverip` binding.
 ---

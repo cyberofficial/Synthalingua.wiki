@@ -16,17 +16,17 @@ The Synthalingua Web Player provides a real-time, browser-based interface for vi
 ## How to Use
 
 ### 1. Start the Web Server
-Run Synthalingua with the `--portnumber` argument to start the HTTP server. Use `--serverip` to control which interface is exposed (defaults to `0.0.0.0`, meaning every available interface):
+Run Synthalingua with the `--portnumber` argument to start the HTTP server. Use `--serverip` to control which interface is exposed (defaults to `127.0.0.1`, meaning local machine only):
 
-    # Publicly accessible on the local network (default behavior)
-    python synthalingua.py --stream <stream_url> --stream_language <lang> --stream_translate --serverip 0.0.0.0 --portnumber 8080
-
-    # Restrict access to the local machine only
+    # Restrict access to the local machine only (default behavior)
     python synthalingua.py --stream <stream_url> --stream_language <lang> --stream_translate --serverip 127.0.0.1 --portnumber 8080
+
+    # Publicly accessible on the local network
+    python synthalingua.py --stream <stream_url> --stream_language <lang> --stream_translate --serverip 0.0.0.0 --portnumber 8080
 
 Optionally, add `--https <port>` to launch a self-signed TLS endpoint alongside HTTP:
 
-    python synthalingua.py --stream <stream_url> --stream_language <lang> --stream_translate --serverip 0.0.0.0 --portnumber 8080 --https 8443
+    python synthalingua.py --stream <stream_url> --stream_language <lang> --stream_translate --serverip 127.0.0.1 --portnumber 8080 --https 8443
 
 After starting the server, open your browser and go to `http://<server-ip>:8080` (or `https://<server-ip>:8443` if HTTPS is enabled).
 
@@ -67,7 +67,7 @@ Example:
 
 ## Advanced: Embedding and Remote Access
 - You can embed the player in OBS or other tools using the local URL.
-- For remote access, bind to `0.0.0.0` (default) or a specific network interface with `--serverip`, then open the chosen port(s) in your firewall/router.
+- For remote access, bind to `0.0.0.0` with `--serverip 0.0.0.0` (default is `127.0.0.1`), then open the chosen port(s) in your firewall/router.
 - Enable HTTPS with `--https` if you need encrypted browser access. (A temporary self-signed certificate is generated automatically.)
 - Password protection is available via `--remote_hls_password_id` and `--remote_hls_password`.
 

@@ -16,6 +16,7 @@ These arguments control output formatting, captions, and filtering of unwanted c
 | `--file_input`          | Path to input file for captioning. |
 | `--file_output`         | Folder to save generated captions (SRT) to. Used with `--makecaptions`. |
 | `--file_output_name`    | Output file name for captions (without extension, e.g. `MyCaptionsFile`). The program will add `.srt` automatically. |
+| `--fixsrt`              | Fix SRT subtitle file with incorrect timestamp ordering. Takes a path to an SRT file and creates a new file with '_repaired' suffix containing chronologically ordered subtitles. Useful for fixing SRT files where subtitles appear out of temporal sequence despite sequential numbering. |
 | `--subtype`             | Process video with subtitles after generation. 'burn' overlays subtitles permanently onto the video. 'embed' adds subtitle track to video container. Only works with `--makecaptions` and video files. |
 | `--substyle`            | Customize burned subtitle appearance (only with `--subtype burn`). Format: 'font,size,color' in any order. Font files go in `fonts/` folder. Use `--substyle help` for detailed examples and available options. |
 | `--isolate_vocals [jobs]` | Attempt to isolate vocals from the input audio before generating subtitles (sub_gen only). Requires the demucs package. Optionally accepts a value: `all` (use all CPU cores), a number (set parallel jobs), or nothing (default, single job). |
@@ -24,7 +25,11 @@ These arguments control output formatting, captions, and filtering of unwanted c
 | `--silent_threshold`    | dB threshold for silence detection (default: -35.0). Lower values (e.g., -45.0) detect quieter speech like whispers. Higher values (e.g., -25.0) only detect louder speech. Only used with `--silent_detect`. |
 | `--silent_duration`     | Minimum duration in seconds for audio to be classified as silence (default: 0.5). Higher values treat brief pauses as speech. Lower values detect shorter silent periods. Only used with `--silent_detect`. |
 | `--batchmode`           | Number of speech regions to process simultaneously in parallel for faster transcription (default: 1). Only works with `--makecaptions` mode. |
-| `--print_srt_to_console` | Print the final generated SRT subtitles to the console after file creation (captions mode only). |
+| `--adaptive_batch`      | Enable intelligent adaptive batch processing that automatically distributes jobs between GPU and CPU for optimal performance. Requires `--model_source fasterwhisper` and GPU. Overrides `--batchmode` if both are specified. |
+| `--cpu_batches`          | Number of concurrent CPU batch processing slots for adaptive batch mode (auto-detected based on RAM if not specified). |
+| `--max_cpu_time`         | Maximum time in seconds a job can run on CPU before being forced to wait for GPU (default: 300). Only used with `--adaptive_batch`. |
+| `--stop_cpu_at`          | Progress threshold (0.6-0.95) at which to stop allocating new jobs to CPU (default: 0.8). Only used with `--adaptive_batch`. |
+| `--batchjobsize`         | Model size in GB for GPU capacity calculation in adaptive batch mode (default: 4.0, range: 0.1-12.0). Specifies VRAM per job for accurate slot calculation. |
 ### `--print_srt_to_console`
 When enabled, this flag prints the final, fully combined SRT subtitles to the console after the SRT file is created (in captions mode). This is useful for quickly viewing the generated subtitles without opening the SRT file manually. It only prints the final combined SRT (not per-segment SRTs) and works with `--makecaptions`.
 
@@ -33,6 +38,36 @@ When enabled, this flag prints the final, fully combined SRT subtitles to the co
 python synthalingua.py --makecaptions --file_input="C:/path/video.mp4" --file_output="C:/output" --file_output_name="MyCaptionsFile" --print_srt_to_console
 ```
 This will save the SRT file as usual and also print its contents to the console at the end of processing.
+
+### `--fixsrt`
+Fix SRT subtitle files with incorrect timestamp ordering. This tool parses SRT files and reorders subtitles chronologically by their start time, while maintaining proper sequential numbering.
+
+**What it does:**
+- Parses SRT file format (number, timestamp, text)
+- Sorts all subtitles by start timestamp
+- Renumbers subtitles sequentially (1, 2, 3...)
+- Creates new file with `_repaired` suffix
+- Preserves original file untouched
+
+**Use cases:**
+- Fix SRT files where subtitles appear out of temporal sequence
+- Correct files affected by parallel processing timestamp issues
+- Restore chronological order for proper video playback
+
+**Output:**
+- Original file: `example.srt` (unchanged)
+- Fixed file: `example_repaired.srt` (chronologically ordered)
+
+**Examples:**
+```bash
+# Fix a single SRT file
+python synthalingua.py --fixsrt "tests/BrokenSRTTimings.srt"
+
+# Fix SRT file in different directory
+python synthalingua.py --fixsrt "C:/videos/subtitles/out_of_order.srt"
+```
+
+**Note:** This is a standalone utility that only processes SRT files. It does not require any other arguments and exits after processing.
 
 ### `--isolate_vocals [jobs]`
 When enabled, the program will attempt to extract vocals from the input audio file before generating subtitles. This can improve subtitle accuracy for music or noisy audio, but may take additional time and requires the `demucs` package. If `demucs` is not installed, a warning will be shown.
@@ -396,6 +431,76 @@ This creates the highest quality subtitles with:
 **Get styling help and see available fonts:**
 ```python
 python synthalingua.py --substyle help
+```
+
+### Adaptive Batch Processing
+
+Adaptive batch processing is an intelligent job allocation system that dynamically distributes audio transcription tasks between GPU and CPU for optimal performance. The system automatically detects your hardware capabilities and makes smart decisions about where to process each audio segment.
+
+#### `--adaptive_batch`
+Enables intelligent adaptive batch processing that automatically distributes transcription jobs between GPU and CPU for optimal performance.
+
+**Requirements:**
+- Must be used with `--makecaptions`
+- Requires `--model_source fasterwhisper`
+- Requires GPU (cannot use `--device cpu`)
+- Overrides `--batchmode` if both are specified
+
+**Benefits:**
+- Automatic hardware detection and capacity calculation
+- Smart job sorting (long jobs to GPU, short jobs to CPU)
+- Performance learning and optimization suggestions
+- Endgame strategy to prevent slow CPU jobs at completion
+
+**Example:**
+```bash
+python synthalingua.py --makecaptions --adaptive_batch --model_source fasterwhisper --file_input video.mp4
+```
+
+#### `--cpu_batches N`
+Sets the number of concurrent CPU batch processing slots. If not specified, automatically detected based on system RAM:
+- <16GB RAM: 1 CPU slot
+- 16-32GB RAM: 2 CPU slots  
+- >32GB RAM: 3 CPU slots
+
+**Example:**
+```bash
+# Force 4 CPU slots for high-RAM system
+python synthalingua.py --makecaptions --adaptive_batch --cpu_batches 4 --file_input video.mp4
+```
+
+#### `--max_cpu_time SECONDS`
+Maximum time a job can run on CPU before being forced to wait for GPU. Default: 300 seconds (5 minutes).
+
+**Example:**
+```bash
+# Limit CPU jobs to 2 minutes maximum
+python synthalingua.py --makecaptions --adaptive_batch --max_cpu_time 120 --file_input video.mp4
+```
+
+#### `--stop_cpu_at RATIO`
+Progress threshold at which to stop allocating jobs to CPU. Default: 0.8 (80% complete).
+
+**Example:**
+```bash
+# Stop CPU allocation at 70% progress
+python synthalingua.py --makecaptions --adaptive_batch --stop_cpu_at 0.7 --file_input video.mp4
+```
+
+#### `--batchjobsize SIZE`
+Model size in GB for GPU capacity calculation. Default: 4.0 GB, Range: 0.1-12.0 GB.
+
+**Model Size Guidelines:**
+- **0.1-0.9 GB**: Tiny models in optimized modes (e.g., 3GB mode using ~800MB)
+- **1-2 GB**: Tiny, base models
+- **3-4 GB**: Small, medium models
+- **6-7 GB**: Large models, turbo
+- **10-11 GB**: Large-v2, large-v3 models
+
+**Example:**
+```bash
+# Using 3GB model in optimized mode (~800MB actual usage)
+python synthalingua.py --makecaptions --adaptive_batch --model_source fasterwhisper --ram 3gb --batchjobsize 0.8 --file_input video.mp4
 ```
 
 ### Advanced Captions with Vocal Isolation and Silence Detection (RECOMMENDED)

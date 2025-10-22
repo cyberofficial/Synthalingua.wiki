@@ -16,7 +16,7 @@ These arguments control the overall operation and behavior of Synthalingua.
 | `--debug`           | Enable detailed debugging output for troubleshooting.                                       |
 | `--timeout`         | Set the timeout duration for the transcription worker process (in seconds).                |
 | `--condition_on_previous_text` | Use previous output as prompt for next window (reduces repetition).             |
-| `--serverip`        | Bind the web interface to a specific IP address (defaults to `0.0.0.0`).                   |
+| `--serverip`        | Bind the web interface to a specific IP address (defaults to `127.0.0.1`).                   |
 
 ## Details & Examples
 
@@ -63,9 +63,9 @@ Set the timeout duration for the transcription worker process (in seconds). Use 
 Use previous transcription output as context for next audio window to improve consistency and flow. Enabled: better coherence but may get stuck repeating errors. Disabled: each segment processed independently, more resilient to errors but may have inconsistent terminology. Recommended for longer conversations or presentations.
 
 ### `--serverip`
-Sets the network interface that the built-in web interface binds to when launched with `--portnumber` or `--https`. Use `0.0.0.0` (default) to listen on every available interface, or `127.0.0.1` to keep the UI accessible only from the local machine. Example:
+Sets the network interface that the built-in web interface binds to when launched with `--portnumber` or `--https`. Use `127.0.0.1` (default) to keep the UI accessible only from the local machine, or `0.0.0.0` to listen on every available interface. Example:
 ```python
-python synthalingua.py --portnumber 8080 --serverip 127.0.0.1
+python synthalingua.py --portnumber 8080 --serverip 0.0.0.0
 ```
 
 ---

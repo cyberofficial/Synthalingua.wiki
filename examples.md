@@ -4,6 +4,17 @@ A practical, easy-to-read guide for common Synthalingua workflows. Copy, adapt, 
 
 ---
 
+## Table of Contents
+- [1. Streaming (Twitch/YouTube/Other)](#1-streaming-twitchyoutubeother)
+- [2. Microphone Input (Live Speech)](#2-microphone-input-live-speech)
+- [3. File Captioning (Subtitles)](#3-file-captioning-subtitles)
+- [3.5. Adaptive Batch Processing (GPU/CPU Optimization)](#35-adaptive-batch-processing-gpucpu-optimization)
+- [4. Video Subtitle Processing (Burn/Embed)](#4-video-subtitle-processing-burnembed)
+- [5. Saving Transcripts (Text Output)](#5-saving-transcripts-text-output)
+- [6. Advanced & Troubleshooting](#6-advanced--troubleshooting)
+
+---
+
 ## 1. Streaming (Twitch/YouTube/Other)
 
 
@@ -25,14 +36,14 @@ python synthalingua.py --stream https://www.youtube.com/watch?v=abc123 --stream_
 ```
 
 
+**Web server restricted to local machine (default):**
+```python
+python synthalingua.py --stream https://www.twitch.tv/somestreamerhere --stream_language Japanese --stream_translate --serverip 127.0.0.1 --portnumber 8080
+```
+
 **With web server output (accessible on your network):**
 ```python
 python synthalingua.py --stream https://www.twitch.tv/somestreamerhere --stream_language Japanese --stream_translate --serverip 0.0.0.0 --portnumber 8080
-```
-
-**Web server restricted to local machine:**
-```python
-python synthalingua.py --stream https://www.twitch.tv/somestreamerhere --stream_language Japanese --stream_translate --serverip 127.0.0.1 --portnumber 8080
 ```
 
 
@@ -164,6 +175,94 @@ python synthalingua.py --makecaptions --isolate_vocals --silent_detect --silent_
 **With blocklist filtering:**
 ```python
 python synthalingua.py --makecaptions --file_input "C:/Videos/myvideo.mp4" --file_output "C:/Videos/captions" --file_output_name "MyCaptionsFile" --ignorelist "C:/path/blacklist.txt"
+```
+
+---
+
+## 3.5. Adaptive Batch Processing (GPU/CPU Optimization)
+
+Adaptive batch processing intelligently distributes transcription jobs between your GPU and CPU for maximum throughput. It automatically detects your hardware capabilities and optimizes job allocation for the fastest possible processing. This feature works by:
+
+- **Auto-detecting** available GPU VRAM capacity
+- **Learning** processing performance from initial batches  
+- **Sorting** jobs by predicted time (long jobs → GPU, short jobs → CPU)
+- **Allocating** slots dynamically as jobs complete
+
+**When to use:** Large files, batch processing, or when you want maximum hardware utilization. Requires FasterWhisper model source.
+
+**Key arguments:**
+- `--adaptive_batch`: Enable intelligent GPU/CPU allocation
+- `--batchjobsize`: VRAM per job (0.1-12.0 GB, default 4.0)
+- `--batchmode`: Fixed parallel regions (1-4, legacy option)
+
+
+**Basic adaptive batch processing (auto-detect hardware):**
+```python
+python synthalingua.py --makecaptions --adaptive_batch --file_input "C:/Videos/myvideo.mp4" --file_output "C:/Videos/captions" --file_output_name "MyCaptionsFile"
+```
+
+
+**Adaptive batch with custom model size (for large models like 11gb):**
+```python
+python synthalingua.py --makecaptions --adaptive_batch --batchjobsize 11.0 --file_input "C:/Videos/myvideo.mp4" --file_output "C:/Videos/captions" --file_output_name "MyCaptionsFile"
+```
+
+
+**Adaptive batch with small model size (for tiny/base models):**
+```python
+python synthalingua.py --makecaptions --adaptive_batch --batchjobsize 0.5 --file_input "C:/Videos/myvideo.mp4" --file_output "C:/Videos/captions" --file_output_name "MyCaptionsFile"
+```
+
+
+**Adaptive batch with vocal isolation (ultimate performance):**
+```python
+python synthalingua.py --makecaptions --adaptive_batch --isolate_vocals --silent_detect --file_input "C:/Videos/myvideo.mp4" --file_output "C:/Videos/captions" --file_output_name "MyCaptionsFile"
+```
+
+
+**Compare all models with adaptive batch processing:**
+```python
+python synthalingua.py --makecaptions compare --adaptive_batch --batchjobsize 4.0 --file_input "C:/Videos/myvideo.mp4" --file_output "C:/Videos/captions" --file_output_name "MyCaptionsFile"
+```
+
+
+**Adaptive batch for long videos (optimized for 6GB models):**
+```python
+python synthalingua.py --makecaptions --adaptive_batch --batchjobsize 6.0 --isolate_vocals --silent_detect --file_input "C:/Videos/long_video.mp4" --file_output "C:/Videos/captions" --file_output_name "LongVideoCaptions"
+```
+
+
+**Adaptive batch for short clips (minimal VRAM usage):**
+```python
+python synthalingua.py --makecaptions --adaptive_batch --batchjobsize 0.8 --file_input "C:/Videos/short_clip.mp4" --file_output "C:/Videos/captions" --file_output_name "ShortClipCaptions"
+```
+
+
+**Legacy parallel processing (fixed batch size):**
+```python
+python synthalingua.py --makecaptions --batchmode 2 --file_input "C:/Videos/myvideo.mp4" --file_output "C:/Videos/captions" --file_output_name "MyCaptionsFile"
+```
+
+
+**Adaptive batch with custom silence settings (for podcasts):**
+```python
+python synthalingua.py --makecaptions --adaptive_batch --batchjobsize 4.0 --isolate_vocals --silent_detect --silent_threshold -40.0 --silent_duration 1.5 --file_input "C:/Videos/podcast.mp4" --file_output "C:/Videos/captions" --file_output_name "PodcastCaptions"
+```
+
+
+**Adaptive batch with custom timeout for long jobs:**
+```python
+python synthalingua.py --makecaptions --adaptive_batch --batchjobsize 8.0 --timeout 1800 --file_input "C:/Videos/long_video.mp4" --file_output "C:/Videos/captions" --file_output_name "LongVideoCaptions"
+```
+
+
+**Bulk processing multiple videos with timeout protection:**
+```python
+# Process video 1 with 15-minute timeout
+python synthalingua.py --makecaptions --adaptive_batch --batchjobsize 4.0 --timeout 900 --file_input "C:/Videos/video1.mp4" --file_output "C:/Videos/captions" --file_output_name "Video1"
+
+# Process video 2 with 10-minute timeout
+python synthalingua.py --makecaptions --adaptive_batch --batchjobsize 4.0 --timeout 600 --file_input "C:/Videos/video2.mp4" --file_output "C:/Videos/captions" --file_output_name "Video2"
 ```
 
 ---

@@ -10,7 +10,7 @@ This guide explains how to use the `set_up_env.exe` tool to set up and manage th
 - **FFmpeg** (audio/video processing)
 - **yt-dlp** (video downloader)
 - **7zr** (archive extractor)
-- **Miniconda** (Python environment manager, for vocal isolation)
+- **Python Embedded** (portable Python 3.12.10 installation for vocal isolation)
 - **Demucs** (vocal isolation, optional, now supports parallel jobs for faster processing)
 
 It also creates a batch file (`ffmpeg_path.bat`) to set up your PATH and activate the correct environment for Synthalingua.
@@ -43,7 +43,7 @@ You can run `set_up_env.exe` from a terminal (PowerShell or Command Prompt) with
   Basic setup (FFmpeg, yt-dlp, 7zr only)
 
 - `set_up_env.exe --using_vocal_isolation`  
-  Also installs Miniconda and Demucs for vocal isolation features (Demucs now supports parallel jobs with `--isolate_vocals [jobs]` for faster processing)
+  Also installs Python Embedded and Demucs for vocal isolation features (Demucs now supports parallel jobs with `--isolate_vocals [jobs]` for faster processing)
 
 - `set_up_env.exe --reinstall`  
   Wipes tool folders/files and redownloads everything fresh
@@ -57,10 +57,10 @@ You can run `set_up_env.exe` from a terminal (PowerShell or Command Prompt) with
 
 ## Keeping Your `data_whisper` Folder
 
-The `data_whisper` folder contains your Miniconda environment and Demucs installation. To **preserve** your environment and avoid re-downloading large models or packages:
+The `data_whisper` folder contains your Python Embedded environment and Demucs installation. To **preserve** your environment and avoid re-downloading large models or packages:
 
 - **Do NOT use `--reinstall`** unless you want to wipe and start over.
-- If prompted about removing `data_whisper` or Miniconda, choose **No** to keep your environment.
+- If prompted about removing `data_whisper` or Python Embedded, choose **No** to keep your environment.
 - You can safely update other tools (FFmpeg, yt-dlp, etc.) without affecting `data_whisper`.
 
 
@@ -75,15 +75,12 @@ When running `set_up_env.exe`, here's what you'll see and how to respond to pres
 For the best experience, we recommend setting up vocal isolation features.
 Would you like to set up vocal isolation (demucs) along with the basic tools? (yes/no): yes
 
-Miniconda will be installed to: C:\bin\Synthalingua\miniconda
-Do you agree to install Miniconda to this path? (yes/no): yes
+Python Embedded will be installed to: E:\Synthalingua\Synthalingua_Main\data_whisper
 
-⚠️  It is strongly recommended to use the default installation path for Miniconda.
-   Changing the location is not recommended unless absolutely necessary.
-   If you must choose a custom location, make sure the path contains NO SPACES.
-Please enter a custom path for Miniconda installation (NO SPACES, recommended to keep the default): D:\My Custom Folder\miniconda
-❌ Path cannot contain spaces. Please try again with a path that has NO SPACES.
-Please enter a custom path for Miniconda installation (NO SPACES, recommended to keep the default): D:\MinicondaNoSpaces
+Synthalingua supports both CPU and GPU (CUDA/ROCm) processing.
+Which device do you typically want to use with Synthalingua? (cpu/cuda/rocm): cuda
+
+Installing demucs in data_whisper environment...
 ```
 
 **Existing Installation (Updating Tools):**
@@ -97,9 +94,9 @@ yt-dlp folder already exists, skipping download.
 
 **Vocal Isolation Setup (Preserving Environment):**
 ```
-A data_whisper environment already exists at C:\bin\Synthalingua\miniconda\envs\data_whisper.
-Would you like to (k)eep, (r)ecreate, or (s)pecify a different environment? (keep/recreate/specify): keep
-Using data_whisper environment at C:\bin\Synthalingua\miniconda\envs\data_whisper.
+A data_whisper environment already exists at E:\Synthalingua\Synthalingua_Main\data_whisper.
+Would you like to (k)eep, (r)ecreate the data_whisper environment? (keep/recreate): keep
+Using data_whisper environment at E:\Synthalingua\Synthalingua_Main\data_whisper.
 ```
 
 **Device Selection (During Setup):**
@@ -114,13 +111,12 @@ Which device do you typically want to use with Synthalingua? (cpu/cuda): cuda
 To back up your environment:
 
 1. Close all Synthalingua programs.
-2. Copy the following folders to a safe location (e.g., an external drive or backup folder):
+2. Copy the following folder to a safe location (e.g., an external drive or backup folder):
    - `data_whisper` (in your Synthalingua directory)
-   - Miniconda install directory (default: `C:\bin\Synthalingua\miniconda`)
 
 To restore your environment on the same or a new PC:
 
-1. Copy both folders back to their original locations.
+1. Copy the folder back to its original location.
 2. Run `set_up_env.exe` (without `--reinstall`) to update tool paths if needed.
 3. Run `ffmpeg_path.bat` to activate the environment.
 
@@ -133,33 +129,34 @@ This will preserve all installed packages, models, and settings. You can use thi
 ### Scenario 1: Fresh Installation with Vocal Isolation
 
 ```
-Version 0.0.45
+Version 0.0.49
 🆕 Fresh installation detected!
 For the best experience, we recommend setting up vocal isolation features.
 Would you like to set up vocal isolation (demucs) along with the basic tools? (yes/no): yes
 
 This script will download the following tools to 'downloaded_assets/' folder:
 1. FFmpeg, 2. yt-dlp, 3. 7zr
-4. Miniconda, 5. Demucs
+4. Python Embedded 3.12.10, 5. Demucs
 
 All installers and tools will be saved locally for reuse.
 
-Miniconda will be installed to: C:\bin\Synthalingua\miniconda
-Do you agree to install Miniconda to this path? (yes/no): yes
+Python Embedded will be installed to: E:\Synthalingua\Synthalingua_Main\data_whisper
 
 Do you want to provide your own version of 7zr.exe? (yes/no): no
 Do you already have FFmpeg? (yes/no): no
 Do you already have yt-dlp? (yes/no): no
 
 Setting up vocal isolation feature...
-Miniconda not found. Downloading miniconda...
-Creating data_whisper environment with Python 3.12...
+Downloading Python Embedded 3.12.10...
+Extracting Python Embedded to data_whisper...
+Installing pip in Python Embedded environment...
 
-Synthalingua supports both CPU and GPU (CUDA) processing.
+Synthalingua supports both CPU and GPU (CUDA/ROCm) processing.
 This affects both transcription and vocal isolation (demucs) performance.
-Which device do you typically want to use with Synthalingua? (cpu/cuda): cuda
+Which device do you typically want to use with Synthalingua? (cpu/cuda/rocm): cuda
 
-Installing demucs and diffq in data_whisper environment...
+Installing PyTorch with CUDA 12.8 support...
+Installing demucs in data_whisper environment...
 Vocal isolation setup completed successfully!
 ```
 
@@ -177,17 +174,17 @@ set_up_env.exe --reinstall
 
 **Then you'll see:**
 ```
-Detected existing FFmpeg at C:\Synthalingua\downloaded_assets\ffmpeg. Reuse this asset? (yes/no): yes
-Detected existing yt-dlp at C:\Synthalingua\downloaded_assets\yt-dlp_win. Reuse this asset? (yes/no): yes
-Detected existing 7zr.exe at C:\Synthalingua\downloaded_assets\7zr.exe. Reuse this asset? (yes/no): yes
-Detected existing Miniconda installation at C:\bin\Synthalingua\miniconda. Reuse this asset? (yes/no): yes
+Detected existing FFmpeg at E:\Synthalingua\downloaded_assets\ffmpeg. Reuse this asset? (yes/no): yes
+Detected existing yt-dlp at E:\Synthalingua\downloaded_assets\yt-dlp_win. Reuse this asset? (yes/no): yes
+Detected existing 7zr.exe at E:\Synthalingua\downloaded_assets\7zr.exe. Reuse this asset? (yes/no): yes
+Detected existing Python Embedded installation at E:\Synthalingua\Synthalingua_Main\data_whisper. Reuse this asset? (yes/no): yes
 
-Miniconda is already installed at C:\bin\Synthalingua\miniconda.
-Do you want to (w)ipe and reinstall Miniconda, or (k)eep and reuse it? (wipe/keep): keep
+Python Embedded is already installed at E:\Synthalingua\Synthalingua_Main\data_whisper.
+Do you want to (w)ipe and reinstall, or (k)eep and reuse it? (wipe/keep): keep
 
-A data_whisper environment already exists at C:\bin\Synthalingua\miniconda\envs\data_whisper.
-Would you like to (k)eep, (r)ecreate, or (s)pecify a different environment? (keep/recreate/specify): keep
-Using data_whisper environment at C:\bin\Synthalingua\miniconda\envs\data_whisper.
+A data_whisper environment already exists at E:\Synthalingua\Synthalingua_Main\data_whisper.
+Would you like to (k)eep or (r)ecreate the data_whisper environment? (keep/recreate): keep
+Using data_whisper environment at E:\Synthalingua\Synthalingua_Main\data_whisper.
 ```
 
 ### Scenario 3: Using Your Own Tools
@@ -217,10 +214,10 @@ Do you want to use the system default yt-dlp? (yes/no): yes
 
 - **Interactive Prompts:** The tool will ask if you want to reuse, download, or provide your own versions of each tool. This helps avoid unnecessary downloads and lets you use custom builds.
 - **Batch File Creation:** After setup, a `ffmpeg_path.bat` file is created. Run this batch file to set up your PATH and activate the correct environment for Synthalingua.
-- **Vocal Isolation:** If you enable vocal isolation, the tool installs Miniconda and Demucs, and sets up a `data_whisper` environment. You can choose CPU or CUDA (GPU) support during setup. 
+- **Vocal Isolation:** If you enable vocal isolation, the tool installs Python Embedded 3.12.10 and Demucs, and sets up a `data_whisper` environment. You can choose CPU, CUDA (NVIDIA GPU), or ROCm (AMD GPU) support during setup. 
   - **Parallel Jobs:** The `--isolate_vocals` argument now supports an optional value to control the number of parallel jobs Demucs uses. You can use `--isolate_vocals all` to use all CPU cores, or specify a number (e.g., `--isolate_vocals 4`). This can significantly speed up vocal isolation on multi-core systems.
 - **Safe Reinstallation:** The `--reinstall` flag lets you wipe and redownload tools. You will be prompted before deleting important folders like `data_whisper`.
-- **Custom Paths:** You can specify a custom Miniconda install path if you do not want to use the default.
+- **Python Embedded:** The data_whisper folder contains a complete portable Python 3.12.10 installation with all necessary packages for vocal isolation.
 
 ---
 

@@ -13,6 +13,7 @@ Welcome to the Synthalingua documentation! This wiki provides detailed guides an
 - [Streaming & File Input](./streaming_file)
 - [Language & Translation](./language_translation)
 - [Output, Captions, and Filtering](./output_filtering) - Subtitle generation, video processing, and styling options
+- [Adaptive Batch Processing](./ADAPTIVE_BATCH) - Intelligent job allocation between GPU and CPU
 - [Web Player (Live Stream Browser)](./web_player)
 - [Web & Discord Integration](./web_discord)
 - [Troubleshooting & FAQ](./troubleshooting)
