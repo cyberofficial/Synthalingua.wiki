@@ -45,7 +45,22 @@ python synthalingua.py --discord_webhook "https://discord.com/api/webhooks/12345
 ```
 
 ### `--remote_hls_password_id` & `--remote_hls_password`
-Set password protection for the web server (for remote HLS streaming).
+Authentication parameters for accessing password-protected HLS streams or remote web servers. Use these together to authenticate against private or premium streaming content.
+
+**`--remote_hls_password_id`**: The authentication parameter name. Common values include `id`, `key`, `auth`, or `token` depending on the stream provider's configuration. Check your stream provider's documentation for the correct parameter name.
+
+**`--remote_hls_password`**: The actual authentication password or token value. Keep this secure and don't include it in scripts that may be shared publicly.
+
+**Example:**
+```python
+# Access private HLS stream with authentication
+python synthalingua.py --stream https://example.com/stream.m3u8 --remote_hls_password_id "auth" --remote_hls_password "your_secret_token_here"
+
+# Access premium streaming service
+python synthalingua.py --stream https://premium-stream.com/live --remote_hls_password_id "key" --remote_hls_password "premium_access_key"
+```
+
+**Security Note:** Never commit passwords or tokens to version control. Consider using environment variables or secure credential storage for production use.
 
 ---
 [Back to Index](./home)

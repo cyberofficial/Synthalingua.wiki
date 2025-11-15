@@ -5,17 +5,83 @@ A practical, easy-to-read guide for common Synthalingua workflows. Copy, adapt, 
 ---
 
 ## Table of Contents
-- [1. Streaming (Twitch/YouTube/Other)](#1-streaming-twitchyoutubeother)
-- [2. Microphone Input (Live Speech)](#2-microphone-input-live-speech)
-- [3. File Captioning (Subtitles)](#3-file-captioning-subtitles)
-- [3.5. Adaptive Batch Processing (GPU/CPU Optimization)](#35-adaptive-batch-processing-gpucpu-optimization)
-- [4. Video Subtitle Processing (Burn/Embed)](#4-video-subtitle-processing-burnembed)
-- [5. Saving Transcripts (Text Output)](#5-saving-transcripts-text-output)
-- [6. Advanced & Troubleshooting](#6-advanced--troubleshooting)
+- [1. Video Translation UI (Interactive Browser Player)](#1-video-translation-ui-interactive-browser-player)
+- [2. Streaming (Twitch/YouTube/Other)](#2-streaming-twitchyoutubeother)
+- [3. Microphone Input (Live Speech)](#3-microphone-input-live-speech)
+- [4. File Captioning (Subtitles)](#4-file-captioning-subtitles)
+- [4.5. Adaptive Batch Processing (GPU/CPU Optimization)](#45-adaptive-batch-processing-gpucpu-optimization)
+- [5. Video Subtitle Processing (Burn/Embed)](#5-video-subtitle-processing-burnembed)
+- [6. Saving Transcripts (Text Output)](#6-saving-transcripts-text-output)
+- [7. Advanced & Troubleshooting](#7-advanced--troubleshooting)
 
 ---
 
-## 1. Streaming (Twitch/YouTube/Other)
+## 1. Video Translation UI (Interactive Browser Player)
+
+The **Video Translation UI** provides a modern web-based interface for watching videos with live caption overlay and translation. Upload videos directly in your browser, configure settings, and watch with synchronized real-time captions.
+
+**Basic: Launch the video translation UI:**
+```python
+python synthalingua.py --launchui
+```
+Then open your browser to `http://localhost:5000` and upload a video file.
+
+
+**Launch with specific port:**
+```python
+python synthalingua.py --launchui --portnumber 8080
+```
+Access at `http://localhost:8080`
+
+
+**Launch with HTTPS (self-signed certificate):**
+```python
+python synthalingua.py --launchui --https 8443
+```
+Access at `https://localhost:8443`
+
+
+**Launch with custom model directory:**
+```python
+python synthalingua.py --launchui --model_dir "D:/AI_Models"
+```
+
+
+**Launch with pre-loaded video:**
+```python
+python synthalingua.py --launchui --video_input "C:/Videos/myvideo.mp4"
+```
+
+
+**Launch with all settings (network accessible):**
+```python
+python synthalingua.py --launchui --portnumber 8080 --serverip 0.0.0.0 --model_dir "D:/AI_Models"
+```
+
+
+**Quick start with Japanese video:**
+```python
+python synthalingua.py --launchui --video_input "C:/Videos/japanese_video.mp4"
+```
+
+**Web Interface Features:**
+- Drag-and-drop video upload
+- Model source selection (Whisper/FasterWhisper/OpenVINO)
+- Device selection (Auto/CPU/CUDA/Intel iGPU/dGPU/NPU)
+- RAM model size selection (1gb to 11gb-v3)
+- Language detection and translation
+- Vocal isolation (Demucs) with 10 model options
+- Silence detection for faster processing
+- Caption styling (font, size, colors, position)
+- Real-time buffer status
+- Video player controls with keyboard shortcuts
+- Export captions as SRT/VTT
+
+**For more details, see:** [Video Translation UI Documentation](./VIDEO_UI)
+
+---
+
+## 2. Streaming (Twitch/YouTube/Other)
 
 
 **Basic: Translate a Japanese Twitch stream to English (GPU):**
@@ -79,7 +145,7 @@ python synthalingua.py --stream https://www.youtube.com/watch?v=abc123 --selects
 
 ---
 
-## 2. Microphone Input (Live Speech)
+## 3. Microphone Input (Live Speech)
 
 
 **Transcribe and translate live microphone input to English:**
@@ -121,7 +187,7 @@ python synthalingua.py --microphone_enabled --set_microphone 3
 
 ---
 
-## 3. File Captioning (Subtitles)
+## 4. File Captioning (Subtitles)
 
 
 **Basic: Generate English captions for a Japanese video file:**
@@ -179,7 +245,7 @@ python synthalingua.py --makecaptions --file_input "C:/Videos/myvideo.mp4" --fil
 
 ---
 
-## 3.5. Adaptive Batch Processing (GPU/CPU Optimization)
+## 4.5. Adaptive Batch Processing (GPU/CPU Optimization)
 
 Adaptive batch processing intelligently distributes transcription jobs between your GPU and CPU for maximum throughput. It automatically detects your hardware capabilities and optimizes job allocation for the fastest possible processing. This feature works by:
 
@@ -267,7 +333,7 @@ python synthalingua.py --makecaptions --adaptive_batch --batchjobsize 4.0 --time
 
 ---
 
-## 4. Video Subtitle Processing (Burn/Embed)
+## 5. Video Subtitle Processing (Burn/Embed)
 
 
 **Basic burned subtitles (permanent overlay):**
@@ -325,7 +391,7 @@ python synthalingua.py --substyle help
 
 ---
 
-## 5. Saving Transcripts (Text Output)
+## 6. Saving Transcripts (Text Output)
 
 
 **Save transcript to a folder (always use both flags):**
@@ -335,7 +401,7 @@ python synthalingua.py --save_transcript --save_folder "C:/transcripts"
 
 ---
 
-## 6. Advanced & Troubleshooting
+## 7. Advanced & Troubleshooting
 
 
 **Check for updates:**

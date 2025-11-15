@@ -9,6 +9,7 @@ These arguments control the overall operation and behavior of Synthalingua.
 | `--version`         | Show the current Synthalingua version and exit.                                             |
 | `--about`           | Display information about the app and contributors.                                         |
 | `--checkupdate`     | Compare the local version with the latest GitHub release and exit.                         |
+| `--bugreport`       | Generate a comprehensive bug report file with system information, Python environment details, installed packages, and Synthalingua configuration. Creates 'bugreport_info_[timestamp].txt' in the current directory. |
 | `--updatebranch`    | Choose which branch to check for updates (`master`, `dev-testing`, `bleeding-under-work`, `disable`). |
 | `--no_log`          | Only show the last line of the transcription (not a running log).                          |
 | `--keep_temp`       | Keep temporary audio files (may use more disk space over time).                             |
@@ -30,6 +31,23 @@ python synthalingua.py --about
 Checks for available updates by comparing the local version with the latest GitHub release. Shows current version, remote version, and whether an update is available, then exits. Example:
 ```python
 python synthalingua.py --checkupdate
+```
+
+### `--bugreport`
+Generates a comprehensive bug report file containing system information, Python environment details, installed packages, and Synthalingua configuration. This is useful for troubleshooting issues and providing detailed information when reporting bugs on GitHub.
+
+The report includes:
+- System information (OS, CPU, RAM, GPU)
+- Python version and environment
+- Installed packages and their versions
+- Synthalingua version and configuration
+- CUDA/device availability
+
+Creates a file named `bugreport_info_[timestamp].txt` in the current directory.
+
+Example:
+```python
+python synthalingua.py --bugreport
 ```
 
 ### `--version`
