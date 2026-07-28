@@ -52,9 +52,11 @@ The video will be automatically loaded in the player when the UI opens.
 | `--https` | HTTPS port (optional) | None | `--https 8443` |
 | `--debug` | Enable debug output | False | `--debug` |
 
+> **Note**: `--portnumber` is required when using `--launchui`. There is no default port - you must explicitly specify a port (e.g., 8000).
+
 ---
 
-## Supported Video Formats
+## Supported Video & Audio Formats
 
 The video UI supports common video formats:
 - **MP4** (.mp4) - Recommended
@@ -66,6 +68,18 @@ The video UI supports common video formats:
 - **WMV** (.wmv)
 - **M4V** (.m4v)
 
+### Supported Audio Formats
+
+Audio files are also supported (will display with black video background):
+- **MP3** (.mp3)
+- **WAV** (.wav)
+- **FLAC** (.flac)
+- **M4A** (.m4a)
+- **AAC** (.aac)
+- **OGG** (.ogg)
+- **OPUS** (.opus)
+- **WMA** (.wma)
+
 ---
 
 ## Features
@@ -75,7 +89,7 @@ The video UI supports common video formats:
 - **Drag & Drop**: Simply drag a video file onto the upload area
 - **File Browser**: Click the upload area to browse for files
 - **Change Video**: Click "📁 Change Video" button to load a different video anytime
-- **Supported Formats**: MP4, MKV, AVI, MOV, WebM, and more
+- **Supported Formats**: MP4, MKV, AVI, MOV, WebM, FLV, WMV, M4V, and audio files (MP3, WAV, FLAC, M4A, AAC, OGG, OPUS, WMA)
 
 ### 2. Real-Time Translation & Transcription
 
@@ -156,7 +170,50 @@ Automatically skip silent portions for efficient processing and accurate caption
 - **Fullscreen**: Toggle fullscreen mode (F key)
 - **Timeline**: Shows current position and duration
 
-### 6. Caption Styling
+### 6. Advanced Transcription Settings
+
+**Compression Ratio Control:**
+- **Purpose**: Prevents the model from generating repetitive text (hallucinations)
+- **Slider Range**: 1.5 to 4.0
+- **Presets**:
+  - **Strict** (1.9): Aggressive prevention of repetition, may reduce creativity
+  - **Default** (2.4): Balanced approach for most content
+  - **Lenient** (3.0): Allows more repetition, better for creative content
+- **How It Works**: Compression ratio measures how much the model compresses the audio information. Lower values = more compressed output (less repetition). Higher values = less compressed (more natural but may repeat).
+
+**Temperature Control:**
+- **Purpose**: Controls the creativity vs. determinism of the transcription
+- **Fixed Temperature**: Use a single temperature value instead of falling back
+- **Impact**:
+  - Lower values (0.0-0.3): More deterministic, consistent output
+  - Higher values (0.7-1.0): More creative, varied output
+- **Recommendation**: Use default (fallback) for most cases. Use fixed temperature only if you know the specific value that works best for your content type.
+
+### 7. Batch Redo & Section Marking
+
+Redo specific sections of your video without reprocessing everything:
+
+**Section Markers:**
+- **[A] Marker**: Mark the start point of a section to redo
+- **[B] Marker**: Mark the end point of a section to redo
+- **Workflow**:
+  1. Play video to the start position, click [A]
+  2. Play to end position, click [B]
+  3. Click "Redo Section" to reprocess only that segment
+  4. Original captions in that section are replaced
+
+**Batch Operations:**
+- Select multiple captions in the Editor tab
+- Click "Redo" to queue all selected captions for reprocessing
+- Useful for fixing multiple problematic sections at once
+- Processing queue shows the order of redo operations
+
+**Redo Queue:**
+- View all pending redo operations
+- Cancel individual items or clear entire queue
+- Priority given to sections marked with [A][B] markers
+
+### 8. Caption Styling
 
 Customize how captions appear on the video:
 
@@ -176,7 +233,7 @@ Customize how captions appear on the video:
 - Show original text alongside translation
 - Show both in separate caption areas
 
-### 7. Editor & SRT Import
+### 9. Editor & SRT Import
 
 After processing completes you can edit captions directly in the Editor tab.
 
@@ -196,7 +253,7 @@ After processing completes you can edit captions directly in the Editor tab.
 
 **Notes:** The Editor changes are applied to the session in memory; to persist edits export them as SRT/VTT using the Export buttons or save them via provided APIs.
 
-### 7. Caption Export
+### 10. Caption Export
 
 Export processed captions for use in other applications:
 

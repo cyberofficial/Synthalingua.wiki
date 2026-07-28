@@ -40,8 +40,9 @@ After starting the server, open your browser and go to `http://<server-ip>:8080`
 - `showoriginal` – Show original detected text
 - `showtranslation` – Show translated text
 - `showtranscription` – Show transcribed text
-- `darkmode` – Enable dark mode (`true`/`false`)
-- `fontsize` – Set header font size (e.g., `fontsize=28`)
+- `darkmode` – Enable dark mode (`true`/`false`); use `viewport-fit` for safe-area-aware dark mode on notched devices
+- `fontsize` – Set header font size in px (e.g., `fontsize=28`)
+- `captionwidth` – Set caption text width in px (e.g., `captionwidth=800`)
 - `videosource` – Set video source (Twitch, YouTube, HLS)
 - `id` – Video ID for supported platforms
 

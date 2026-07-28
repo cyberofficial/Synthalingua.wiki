@@ -24,7 +24,7 @@ Adaptive Batch Processing is an intelligent job allocation system that dynamical
 - **Max CPU Time Limits**: Prevents CPU from being overwhelmed by long jobs
 
 ### 🎮 Endgame Strategy
-- **80% Rule** (configurable): Stops allocating to CPU near completion
+- **95% Rule** (configurable): Stops allocating to CPU near completion
 - **Predictable Finish Times**: Ensures last jobs complete on faster GPU
 - **Prevents Bottlenecks**: Avoids waiting for slow CPU jobs at the end
 
@@ -69,9 +69,9 @@ Allocation:
 💻 CPU Slot 3: Segment 5 (3rd shortest)
 ```
 
-### Phase 4: Endgame (80%+ Complete)
+### Phase 4: Endgame (95%+ Complete)
 ```
-Progress: 82% complete
+Progress: 96% complete
 → Stop allocating to CPU
 → Wait for GPU slots only
 → Ensures predictable completion time
@@ -100,9 +100,9 @@ Set maximum CPU time per job (5 minutes):
 python synthalingua.py --makecaptions --adaptive_batch --model_source fasterwhisper --max_cpu_time 300 --file_input video.mp4
 ```
 
-Adjust endgame threshold (stop CPU at 70% instead of 80%):
+Adjust endgame threshold (stop CPU at 85% instead of 95%):
 ```bash
-python synthalingua.py --makecaptions --adaptive_batch --model_source fasterwhisper --stop_cpu_at 0.7 --file_input video.mp4
+python synthalingua.py --makecaptions --adaptive_batch --model_source fasterwhisper --stop_cpu_at 0.85 --file_input video.mp4
 ```
 
 ### Full Example with All Options
@@ -113,7 +113,7 @@ python synthalingua.py \
     --model_source fasterwhisper \
     --cpu_batches 3 \
     --max_cpu_time 300 \
-    --stop_cpu_at 0.8 \
+    --stop_cpu_at 0.95 \
     --file_input video.mp4 \
     --ram 11gb-v3 \
     --silent_detect
@@ -209,16 +209,16 @@ python synthalingua.py --makecaptions --adaptive_batch --model_source fasterwhis
 ---
 
 ### `--stop_cpu_at RATIO`
-**Type**: Float  
-**Default**: 0.8 (80%)  
+**Type**: Float
+**Default**: 0.95 (95%)
 **Range**: 0.6-0.95
 
 **Description**: Progress threshold at which to stop allocating new jobs to CPU
 
 **The Endgame Strategy**:
-- **Lower values** (0.6-0.7): Finish faster, more GPU-focused
-- **Default** (0.8): Balanced predictability
-- **Higher values** (0.85-0.95): Maximize CPU utilization
+- **Lower values** (0.6-0.85): Finish faster, more GPU-focused
+- **Default** (0.95): Maximize CPU utilization until near completion
+- **Higher values** (0.96-0.99): Use CPU for almost entire process
 
 **Example**:
 ```bash
@@ -249,7 +249,7 @@ python synthalingua.py \
     --adaptive_batch \
     --cpu_batches 3 \
     --max_cpu_time 300 \
-    --stop_cpu_at 0.8 \
+    --stop_cpu_at 0.95 \
     --file_input video.mp4
 ```
 **Best for**: Most systems, good balance of speed and stability

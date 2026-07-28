@@ -11,7 +11,7 @@ This guide explains how to use the `set_up_env.exe` tool to set up and manage th
 - **yt-dlp** (video downloader)
 - **7zr** (archive extractor)
 - **Python Embedded** (portable Python 3.12.10 installation for vocal isolation)
-- **Demucs** (vocal isolation, optional, now supports parallel jobs for faster processing)
+- **Demucs** (vocal isolation, optional)
 
 It also creates a batch file (`ffmpeg_path.bat`) to set up your PATH and activate the correct environment for Synthalingua.
 
@@ -42,8 +42,17 @@ You can run `set_up_env.exe` from a terminal (PowerShell or Command Prompt) with
 - `set_up_env.exe`  
   Basic setup (FFmpeg, yt-dlp, 7zr only)
 
-- `set_up_env.exe --using_vocal_isolation`  
-  Also installs Python Embedded and Demucs for vocal isolation features (Demucs now supports parallel jobs with `--isolate_vocals [jobs]` for faster processing)
+- `set_up_env.exe --using_vocal_isolation`
+  Also installs Python Embedded and Demucs for vocal isolation features
+
+- `set_up_env.exe --steam`
+  Steam build mode - installs everything without prompts (Steam deployment only)
+
+- `set_up_env.exe --uninstall`
+  Removes Python Embedded installation
+
+- `set_up_env.exe --uninstall steam`
+  Removes Python Embedded without confirmation prompts (Steam deployment only)
 
 - `set_up_env.exe --reinstall`  
   Wipes tool folders/files and redownloads everything fresh
@@ -55,13 +64,57 @@ You can run `set_up_env.exe` from a terminal (PowerShell or Command Prompt) with
 
 ---
 
-## Keeping Your `data_whisper` Folder
+## Steam Build Installation
 
-The `data_whisper` folder contains your Python Embedded environment and Demucs installation. To **preserve** your environment and avoid re-downloading large models or packages:
+Synthalingua also offers a **Steam build** with automated, non-interactive installation designed for Steam deployment.
+
+### Steam Build Features
+
+- **Non-Interactive Installation**: Runs without any user prompts
+- **Portable Python**: Uses `./python_embedded/python.exe` relative to the installation directory
+- **Automatic Detection**: Automatically finds and uses existing tools (7zr, FFmpeg, yt-dlp) in the current directory
+- **Automatic Updates**: yt-dlp updates automatically without user confirmation
+- **Steam GUI**: Smaller launcher GUI (505KB) vs full standalone GUI (192MB)
+- **Version**: Steam builds use version format `1.2.6.steam.x`
+
+### Steam Installation Command
+
+```bash
+set_up_env.exe --steam
+```
+
+This installs everything without prompting, ideal for Steam deployment.
+
+### Steam Uninstallation
+
+```bash
+set_up_env.exe --uninstall steam
+```
+
+Removes Python Embedded without confirmation prompts.
+
+### Steam vs Standard Build
+
+| Feature | Standard Build | Steam Build |
+|---------|---------------|-------------|
+| Installation | Interactive prompts | Non-interactive |
+| Python Path | Configurable | `./python_embedded/` |
+| Tool Detection | Manual selection | Automatic |
+| GUI Size | 192MB (full) | 505KB (launcher) |
+| yt-dlp Updates | Manual | Automatic |
+| Version | 1.2.6 | 1.2.6.steam.x |
+
+---
+
+## Keeping Your `python_embedded` Folder
+
+The `python_embedded` folder contains your Python Embedded environment and Demucs installation. To **preserve** your environment and avoid re-downloading large models or packages:
 
 - **Do NOT use `--reinstall`** unless you want to wipe and start over.
-- If prompted about removing `data_whisper` or Python Embedded, choose **No** to keep your environment.
-- You can safely update other tools (FFmpeg, yt-dlp, etc.) without affecting `data_whisper`.
+- If prompted about removing `python_embedded` or Python Embedded, choose **No** to keep your environment.
+- You can safely update other tools (FFmpeg, yt-dlp, etc.) without affecting `python_embedded`.
+
+**Note**: If you have an older installation with a `data_whisper` folder, it will be automatically detected and preserved during updates.
 
 
 ### Example: Backing Up and Restoring Your Environment
@@ -75,12 +128,12 @@ When running `set_up_env.exe`, here's what you'll see and how to respond to pres
 For the best experience, we recommend setting up vocal isolation features.
 Would you like to set up vocal isolation (demucs) along with the basic tools? (yes/no): yes
 
-Python Embedded will be installed to: E:\Synthalingua\Synthalingua_Main\data_whisper
+Python Embedded will be installed to: E:\Synthalingua\Synthalingua_Main\python_embedded
 
 Synthalingua supports both CPU and GPU (CUDA/ROCm) processing.
 Which device do you typically want to use with Synthalingua? (cpu/cuda/rocm): cuda
 
-Installing demucs in data_whisper environment...
+Installing demucs in python_embedded environment...
 ```
 
 **Existing Installation (Updating Tools):**
@@ -94,9 +147,9 @@ yt-dlp folder already exists, skipping download.
 
 **Vocal Isolation Setup (Preserving Environment):**
 ```
-A data_whisper environment already exists at E:\Synthalingua\Synthalingua_Main\data_whisper.
-Would you like to (k)eep, (r)ecreate the data_whisper environment? (keep/recreate): keep
-Using data_whisper environment at E:\Synthalingua\Synthalingua_Main\data_whisper.
+A python_embedded environment already exists at E:\Synthalingua\Synthalingua_Main\python_embedded.
+Would you like to (k)eep, (r)ecreate the python_embedded environment? (keep/recreate): keep
+Using python_embedded environment at E:\Synthalingua\Synthalingua_Main\python_embedded.
 ```
 
 **Device Selection (During Setup):**
@@ -112,7 +165,7 @@ To back up your environment:
 
 1. Close all Synthalingua programs.
 2. Copy the following folder to a safe location (e.g., an external drive or backup folder):
-   - `data_whisper` (in your Synthalingua directory)
+   - `python_embedded` (in your Synthalingua directory)
 
 To restore your environment on the same or a new PC:
 
@@ -129,7 +182,7 @@ This will preserve all installed packages, models, and settings. You can use thi
 ### Scenario 1: Fresh Installation with Vocal Isolation
 
 ```
-Version 0.0.49
+Version 1.2.6
 🆕 Fresh installation detected!
 For the best experience, we recommend setting up vocal isolation features.
 Would you like to set up vocal isolation (demucs) along with the basic tools? (yes/no): yes
@@ -140,7 +193,7 @@ This script will download the following tools to 'downloaded_assets/' folder:
 
 All installers and tools will be saved locally for reuse.
 
-Python Embedded will be installed to: E:\Synthalingua\Synthalingua_Main\data_whisper
+Python Embedded will be installed to: E:\Synthalingua\Synthalingua_Main\python_embedded
 
 Do you want to provide your own version of 7zr.exe? (yes/no): no
 Do you already have FFmpeg? (yes/no): no
@@ -148,7 +201,7 @@ Do you already have yt-dlp? (yes/no): no
 
 Setting up vocal isolation feature...
 Downloading Python Embedded 3.12.10...
-Extracting Python Embedded to data_whisper...
+Extracting Python Embedded to python_embedded...
 Installing pip in Python Embedded environment...
 
 Synthalingua supports both CPU and GPU (CUDA/ROCm) processing.
@@ -156,14 +209,14 @@ This affects both transcription and vocal isolation (demucs) performance.
 Which device do you typically want to use with Synthalingua? (cpu/cuda/rocm): cuda
 
 Installing PyTorch with CUDA 12.8 support...
-Installing demucs in data_whisper environment...
+Installing demucs in python_embedded environment...
 Vocal isolation setup completed successfully!
 ```
 
 ### Scenario 2: Updating Existing Installation (Preserving Environment)
 
 ```
-Version 0.0.45
+Version 1.2.6
 Config file already exists. Use --reinstall to set up again, or --using_vocal_isolation to add vocal isolation.
 ```
 
@@ -177,14 +230,14 @@ set_up_env.exe --reinstall
 Detected existing FFmpeg at E:\Synthalingua\downloaded_assets\ffmpeg. Reuse this asset? (yes/no): yes
 Detected existing yt-dlp at E:\Synthalingua\downloaded_assets\yt-dlp_win. Reuse this asset? (yes/no): yes
 Detected existing 7zr.exe at E:\Synthalingua\downloaded_assets\7zr.exe. Reuse this asset? (yes/no): yes
-Detected existing Python Embedded installation at E:\Synthalingua\Synthalingua_Main\data_whisper. Reuse this asset? (yes/no): yes
+Detected existing Python Embedded installation at E:\Synthalingua\Synthalingua_Main\python_embedded. Reuse this asset? (yes/no): yes
 
-Python Embedded is already installed at E:\Synthalingua\Synthalingua_Main\data_whisper.
+Python Embedded is already installed at E:\Synthalingua\Synthalingua_Main\python_embedded.
 Do you want to (w)ipe and reinstall, or (k)eep and reuse it? (wipe/keep): keep
 
-A data_whisper environment already exists at E:\Synthalingua\Synthalingua_Main\data_whisper.
-Would you like to (k)eep or (r)ecreate the data_whisper environment? (keep/recreate): keep
-Using data_whisper environment at E:\Synthalingua\Synthalingua_Main\data_whisper.
+A python_embedded environment already exists at E:\Synthalingua\Synthalingua_Main\python_embedded.
+Would you like to (k)eep or (r)ecreate the python_embedded environment? (keep/recreate): keep
+Using python_embedded environment at E:\Synthalingua\Synthalingua_Main\python_embedded.
 ```
 
 ### Scenario 3: Using Your Own Tools
@@ -214,16 +267,16 @@ Do you want to use the system default yt-dlp? (yes/no): yes
 
 - **Interactive Prompts:** The tool will ask if you want to reuse, download, or provide your own versions of each tool. This helps avoid unnecessary downloads and lets you use custom builds.
 - **Batch File Creation:** After setup, a `ffmpeg_path.bat` file is created. Run this batch file to set up your PATH and activate the correct environment for Synthalingua.
-- **Vocal Isolation:** If you enable vocal isolation, the tool installs Python Embedded 3.12.10 and Demucs, and sets up a `data_whisper` environment. You can choose CPU, CUDA (NVIDIA GPU), or ROCm (AMD GPU) support during setup. 
-  - **Parallel Jobs:** The `--isolate_vocals` argument now supports an optional value to control the number of parallel jobs Demucs uses. You can use `--isolate_vocals all` to use all CPU cores, or specify a number (e.g., `--isolate_vocals 4`). This can significantly speed up vocal isolation on multi-core systems.
-- **Safe Reinstallation:** The `--reinstall` flag lets you wipe and redownload tools. You will be prompted before deleting important folders like `data_whisper`.
-- **Python Embedded:** The data_whisper folder contains a complete portable Python 3.12.10 installation with all necessary packages for vocal isolation.
+- **Vocal Isolation:** If you enable vocal isolation, the tool installs Python Embedded 3.12.10 and Demucs, and sets up a `python_embedded` environment. You can choose CPU, CUDA (NVIDIA GPU), or ROCm (AMD GPU) support during setup.
+  - **Parallel Jobs:** When using vocal isolation at runtime, the `--isolate_vocals` argument supports an optional value to control parallel processing. You can use `--isolate_vocals all` to use all CPU cores, or specify a number (e.g., `--isolate_vocals 4`). This can significantly speed up vocal isolation on multi-core systems.
+- **Safe Reinstallation:** The `--reinstall` flag lets you wipe and redownload tools. You will be prompted before deleting important folders like `python_embedded`.
+- **Python Embedded:** The python_embedded folder contains a complete portable Python 3.12.10 installation with all necessary packages for vocal isolation.
 
 ---
 
 ## Manual Environment Updates & Package Management
 
-Sometimes you may need to manually install or update packages in your `data_whisper` environment. This can happen when:
+Sometimes you may need to manually install or update packages in your `python_embedded` environment. This can happen when:
 - A package installation fails during setup
 - You need to reinstall corrupted packages
 - New dependencies are required for features
@@ -231,7 +284,7 @@ Sometimes you may need to manually install or update packages in your `data_whis
 
 ### Accessing Your Environment Manually
 
-To manually work with your `data_whisper` environment:
+To manually work with your `python_embedded` environment:
 
 1. **Open a terminal** (PowerShell, Command Prompt, or Git Bash)
 2. **Navigate to your Synthalingua folder:**
@@ -243,7 +296,7 @@ To manually work with your `data_whisper` environment:
    ./ffmpeg_path.bat
    ```
    
-   After running this, you should see `(data_whisper)` in your terminal prompt, indicating the environment is active.
+   After running this, you should see `(python_embedded)` in your terminal prompt, indicating the environment is active.
 
 ### Installing Packages with pip
 
@@ -268,18 +321,18 @@ pip install --upgrade numpy
 Here's a common scenario where manual installation is needed:
 
 ```bash
-((data_whisper) ) 
+((python_embedded) ) 
 Username@DESKTOP-TJ8OCSG MINGW64 /e/Synthalingua/Synthalingua_Main (refactor)
 $ pip install diffq
 Collecting diffq
   Using cached diffq-0.2.4-cp312-cp312-win_amd64.whl
 Collecting Cython (from diffq)
   Using cached cython-3.1.2-cp312-cp312-win_amd64.whl.metadata (6.0 kB)
-Requirement already satisfied: numpy in e:\synthalingua\synthalingua_main\data_whisper\lib\site-packages (from diffq) (1.26.4)
-Requirement already satisfied: torch in e:\synthalingua\synthalingua_main\data_whisper\lib\site-packages (from diffq) (2.7.1+cu128)
+Requirement already satisfied: numpy in e:\synthalingua\synthalingua_main\python_embedded\lib\site-packages (from diffq) (1.26.4)
+Requirement already satisfied: torch in e:\synthalingua\synthalingua_main\python_embedded\lib\site-packages (from diffq) (2.7.1+cu128)
 [... installation continues ...]
 Successfully installed Cython-3.1.2 diffq-0.2.4
-((data_whisper) ) 
+((python_embedded) ) 
 ```
 
 ### Common Package Management Commands
@@ -296,7 +349,7 @@ Successfully installed Cython-3.1.2 diffq-0.2.4
 ### Troubleshooting Package Issues
 
 **If a package won't install:**
-1. Make sure you're in the `data_whisper` environment (check for `(data_whisper)` in prompt)
+1. Make sure you're in the `python_embedded` environment (check for `(python_embedded)` in prompt)
 2. Try updating pip first: `pip install --upgrade pip`
 3. Clear pip cache: `pip cache purge`
 4. Try installing with no cache: `pip install --no-cache-dir package_name`

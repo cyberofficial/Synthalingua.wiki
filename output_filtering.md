@@ -5,9 +5,9 @@ These arguments control output formatting, captions, and filtering of unwanted c
 ## Arguments
 | Flag                    | Description                                                      |
 |-------------------------|------------------------------------------------------------------|
-| `--ignorelist`          | Path to a blacklist file for filtering words/phrases.             |
-| `--auto_blocklist`      | Auto-add frequently blocked phrases to the blocklist file.        |
-| `--debug`               | Print debug output for blocked/suppressed messages.               |
+| `--ignorelist`          | Path to a blacklist file for filtering words/phrases. Also referred to as "blacklist" in some documentation. The file should contain one phrase per line to filter from output. |
+| `--auto_blocklist`      | Auto-add frequently blocked phrases to the blocklist file. Uses a "3-in-10" rule: if a phrase appears 3 times within the last 10 messages and matches the similarity threshold, it's automatically added to the blacklist file. |
+| `--debug`               | Print debug output for blocked/suppressed messages. Shows similarity scores and filtering decisions. |
 | `--save_transcript`     | Save the transcript to a file.                                    |
 | `--save_folder`         | Folder to save the transcript to (default: `out`). Used with `--save_transcript`. |
 | `--makecaptions`        | Enable captions mode with intelligent model progression and quality detection. Use `--makecaptions compare` to generate captions with all RAM models (11gb-v3, 11gb-v2, 7gb, 6gb, 3gb, 2gb, 1gb). Features automatic confidence scoring, repetition detection, and "try all models" option for optimal quality. Only `compare` is a valid argument. |
@@ -591,4 +591,22 @@ This will create files like:
 - **Long Files**: Use `--silent_detect` for significant time savings
 
 ---
+
+## Additional File Mode Arguments
+
+These flags only affect file processing (`--makecaptions`), not real-time streaming or microphone input.
+
+| Flag | Description |
+|------|-------------|
+| `--keep_temp` | Preserve temporary audio files created during processing instead of deleting them. Files saved to `temp/` directory. Warning: can consume significant disk space. |
+| `--timeout` | Maximum time in seconds for individual transcription jobs to complete before being terminated. Default: `0` (no timeout). Example: `--timeout 600` allows 10 minutes per job. Jobs exceeding this limit are killed and marked as failed. Works with both `--batchmode` and `--adaptive_batch`. |
+
+## Reliability & Retries
+
+| Flag | Description |
+|------|-------------|
+| `--retry` | Automatically retry failed transcription attempts. Useful for handling temporary network issues, memory problems, or audio processing glitches. May increase total processing time but improves reliability for important transcriptions. |
+
+---
+
 [Back to Index](./home)

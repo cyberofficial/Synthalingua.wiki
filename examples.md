@@ -22,9 +22,9 @@ The **Video Translation UI** provides a modern web-based interface for watching 
 
 **Basic: Launch the video translation UI:**
 ```python
-python synthalingua.py --launchui
+python synthalingua.py --launchui --portnumber 8000
 ```
-Then open your browser to `http://localhost:5000` and upload a video file.
+Then open your browser to `http://localhost:8000` and upload a video file.
 
 
 **Launch with specific port:**
@@ -427,11 +427,6 @@ python synthalingua.py --stream https://www.youtube.com/watch?v=abc123 --cookies
 python synthalingua.py --stream https://www.twitch.tv/somestreamerhere --stream_original_text
 ```
 
-
-**Legacy: Translate stream using deprecated argument (still supported):**
-```python
-python synthalingua.py --stream https://www.twitch.tv/somestreamerhere --stream_target_language English
-```
 
 ---
 

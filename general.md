@@ -7,22 +7,37 @@ These arguments control the overall operation and behavior of Synthalingua.
 | Flag                | Description                                                                                 |
 |---------------------|---------------------------------------------------------------------------------------------|
 | `--version`         | Show the current Synthalingua version and exit.                                             |
-| `--about`           | Display information about the app and contributors.                                         |
-| `--checkupdate`     | Compare the local version with the latest GitHub release and exit.                         |
-| `--bugreport`       | Generate a comprehensive bug report file with system information, Python environment details, installed packages, and Synthalingua configuration. Creates 'bugreport_info_[timestamp].txt' in the current directory. |
-| `--updatebranch`    | Choose which branch to check for updates (`master`, `dev-testing`, `bleeding-under-work`, `disable`). |
-| `--no_log`          | Only show the last line of the transcription (not a running log).                          |
-| `--keep_temp`       | Keep temporary audio files (may use more disk space over time).                             |
-| `--retry`           | Retry the transcription if it fails (may increase processing time).                        |
+| `--about`           | Display information about the app, current configuration, and contributors, then exit.      |
+| `--checkupdate`     | Compare the local version with the latest GitHub release and exit.                          |
+| `--bugreport`       | Generate a comprehensive bug report file with system information, Python environment, installed packages, and configuration. Creates 'bugreport_info_[timestamp].txt'. |
+| `--updatebranch`    | Choose which branch to check for updates (default: `master`).                               |
+| `--no_log`          | Show only the final transcription result, hiding intermediate processing messages.          |
 | `--debug`           | Enable detailed debugging output for troubleshooting.                                       |
-| `--timeout`         | Set the timeout duration for the transcription worker process (in seconds).                |
-| `--condition_on_previous_text` | Use previous output as prompt for next window (reduces repetition).             |
-| `--serverip`        | Bind the web interface to a specific IP address (defaults to `127.0.0.1`).                   |
+
+## Default Output Behavior
+
+When you run Synthalingua without any output-specific flags, transcription goes to **stdout (the console)** by default:
+
+| Mode | Default Output |
+|------|---------------|
+| **Stream (HLS/Mic)** | Transcriptions print to the terminal as a running log. Use `--no_log` to show only the last line. |
+| **File (`--makecaptions`)** | Writes SRT file to `--file_output` folder. Console is silent unless `--print_srt_to_console` is set. |
+| **Web UI (`--launchui`)** | Console output is suppressed; serves results over HTTP. Requires `--portnumber`. |
+
+To route output elsewhere:
+| Destination | Flag(s) |
+|-------------|--------|
+| **Web browser** | `--portnumber` (HTTP) or `--https` (HTTPS) |
+| **Discord channel** | `--discord_webhook <url>` |
+| **Text file** | `--save_transcript --save_folder <path>` |
+| **SRT to console** | `--print_srt_to_console` (captions mode only) |
+
+Because output defaults to stdout, you can **pipe** Synthalingua's transcription into other programs. Use `--no_log` for cleaner pipe output.
 
 ## Details & Examples
 
 ### `--about`
-Shows information about Synthalingua, including contributors and version. Example:
+Shows information about Synthalingua, including version, capabilities, model information, device compatibility, credits, and current configuration, then exits. Example:
 ```python
 python synthalingua.py --about
 ```
@@ -57,34 +72,36 @@ python synthalingua.py --version
 ```
 
 ### `--updatebranch`
-Controls which branch is checked for updates. Example:
+Controls which branch is checked for updates (default: `master`). Choices:
+- `master` — Stable releases
+- `dev-testing` — Newest features (may be unstable)
+- `bleeding-under-work` — Unstable development
+- `disable` — Disable update checking
+
+Example:
 ```python
 python synthalingua.py --updatebranch dev-testing
 ```
 
 ### `--no_log`
-Only the most recent line of output is shown, instead of a running log. Useful for a cleaner console.
-
-### `--keep_temp`
-Prevents deletion of temporary audio files. Useful for debugging or archiving.
-
-### `--retry`
-Retries transcription if it fails, which may increase processing time but improves reliability.
+Minimizes console output to show only the final transcription result, hiding intermediate processing messages, status updates, and verbose logging. Useful for clean output when piping results to other programs or when you only need the final text. Does not affect file output or error messages.
 
 ### `--debug`
 Enable detailed debugging output for troubleshooting. Shows internal processing steps, model loading details, audio chunk information, timing data, and error traces. Use when experiencing issues with transcription accuracy, performance problems, or unexpected behavior. Significantly increases console output volume.
 
-### `--timeout`
-Set the timeout duration for the transcription worker process (in seconds). Use this to prevent hanging processes during transcription. Default is 0 (no timeout).
+---
 
-### `--condition_on_previous_text`
-Use previous transcription output as context for next audio window to improve consistency and flow. Enabled: better coherence but may get stuck repeating errors. Disabled: each segment processed independently, more resilient to errors but may have inconsistent terminology. Recommended for longer conversations or presentations.
+### Flags Documented Elsewhere
 
-### `--serverip`
-Sets the network interface that the built-in web interface binds to when launched with `--portnumber` or `--https`. Use `127.0.0.1` (default) to keep the UI accessible only from the local machine, or `0.0.0.0` to listen on every available interface. Example:
-```python
-python synthalingua.py --portnumber 8080 --serverip 0.0.0.0
-```
+The following flags are listed in other wiki pages under their functional category:
+
+| Flag | See Page |
+|------|----------|
+| `--keep_temp` | [Output, Captions, and Filtering](./output_filtering) |
+| `--retry` | [Output, Captions, and Filtering](./output_filtering) |
+| `--timeout` | [Output, Captions, and Filtering](./output_filtering) |
+| `--condition_on_previous_text` | [Model & Device Options](./model_device) |
+| `--serverip` | [Web & Discord Integration](./web_discord) |
 
 ---
-[Back to Index](./home.md)
+[Back to Index](./home)
